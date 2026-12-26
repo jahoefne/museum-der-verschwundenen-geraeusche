@@ -1,0 +1,32 @@
+.x-schreibmaschine .maschine{position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.x-schreibmaschine .maschine:focus{outline:none}
+.x-schreibmaschine .maschine:focus-visible{outline:3px solid currentColor;outline-offset:6px;border-radius:6px}
+.x-schreibmaschine .maschine.gezeigt:focus-visible{outline-color:transparent}
+.x-schreibmaschine .geraet{display:block;width:100%;height:auto;overflow:visible}
+.x-schreibmaschine .geraet [role=button]{cursor:pointer}
+.x-schreibmaschine .hebel{cursor:grab;touch-action:pan-y}
+.x-schreibmaschine .hebel:active,.x-schreibmaschine .zug:active{cursor:grabbing}
+.x-schreibmaschine .zug{cursor:ew-resize;touch-action:pan-y}
+.x-schreibmaschine .taste{cursor:pointer;touch-action:manipulation}
+.x-schreibmaschine .taste text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;fill:#f4f1e6;text-anchor:middle;pointer-events:none}
+.x-schreibmaschine .schrift text{font:700 17px "Courier Prime","Courier New",Courier,"Cutive Mono",monospace;fill:#26221d;text-anchor:middle;pointer-events:none}
+.x-schreibmaschine .schild text{font:600 15.6px Archivo,"Helvetica Neue",Arial,sans-serif;fill:#1b1712}
+.x-schreibmaschine .loesen{pointer-events:none}
+.x-schreibmaschine.klemmt .loesen{pointer-events:auto;cursor:pointer}
+.x-schreibmaschine .griffe,.x-schreibmaschine .schieber{display:none}
+.x-schreibmaschine .ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Telefon: Man beugt sich über die Maschine. Oben Papier und Hebelkorb, darunter Textfeld und Tasten in Fingergröße. */
+@container buehne (max-width:480px){
+  .x-schreibmaschine .maschine{margin-inline:calc(-1*var(--rand))}
+  .x-schreibmaschine .ausschnitt{overflow:hidden;overflow:clip;height:222px;position:relative}
+  .x-schreibmaschine .maschine .ausschnitt .geraet{position:absolute;left:-34.1%;bottom:0;margin-bottom:-58%;width:168.2%;max-width:none}
+  .x-schreibmaschine .geraet .schild,.x-schreibmaschine .geraet .feld,.x-schreibmaschine .geraet .stapel{display:none}
+  .x-schreibmaschine .griffe{display:flex;gap:8px;padding:5px 12px 7px;background:#14161d}
+  .x-schreibmaschine .griffe input{flex:1;height:44px;padding:0 12px;border:0;border-radius:5px;background:#f8f1df;color:#26221d;font:700 17px "Courier Prime","Courier New",Courier,"Cutive Mono",monospace;-webkit-user-select:text;user-select:text}
+  .x-schreibmaschine .griffe input::placeholder{color:#5b5346;opacity:1}
+  .x-schreibmaschine .griffe button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:5px;background:#c9cfd2;color:#14161d;cursor:pointer;touch-action:manipulation}
+  .x-schreibmaschine.voll .griffe .zurueck{background:#c23a26;color:#fff}
+  .x-schreibmaschine .schieber{display:block;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;height:198px;background:#0b0c11}
+  .x-schreibmaschine .maschine .schieber .tastenfeld{display:block;max-width:none}
+}

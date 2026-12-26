@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Werkbank</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="kern/museum.css">
+<script>const X=new URLSearchParams(location.search).get('x');document.write(`<link rel="stylesheet" href="exponate/${X}/${X}.css">`)</script></head>
+<body><main><section class="foyer" id="regal" style="padding-top:12px"><div class="regale"></div></section></main>
+<script src="kern/klang.js"></script><script src="kern/museum.js"></script>
+<script>document.write(`<script src="exponate/${X}/${X}.js"><\/script>`)</script>
+<script>
+{const e=Museum.exponate.get(X);Museum.regal([e],document.querySelector('.regale'),5);window.R=Museum.raum(e);Museum.start();
+/* Messung für werkzeug/pruefe.mjs */
+window.messen=(d,sr)=>{let peak=0,n=Math.floor(sr*.02),env=[];for(let i=0;i+n<d.length;i+=n){let s=0;for(let j=i;j<i+n;j++){const a=Math.abs(d[j]);if(a>peak)peak=a;s+=a*a}env.push(Math.sqrt(s/n))}
+ const db=x=>+(20*Math.log10(x||1e-9)).toFixed(1),laut=env.filter(x=>x>peak*.02),rms=Math.sqrt(laut.reduce((a,x)=>a+x*x,0)/(laut.length||1));
+ const h=Math.floor(sr*.001),kurz=[];for(let i=0;i+h<d.length;i+=h){let s=0;for(let j=i;j<i+h;j++)s+=d[j]*d[j];kurz.push(Math.sqrt(s/h))}
+ const an=[];let ruhe=0;for(let i=0;i<kurz.length;i++){if(kurz[i]>peak*.12&&kurz[i]>ruhe*2.2&&(!an.length||i-an.at(-1)>8))an.push(i);ruhe=ruhe*.9+kurz[i]*.1}
+ return{dauer:+(d.length/sr).toFixed(2),spitze_dB:db(peak),rms_aktiv_dB:db(rms),aktiv_anteil:+(laut.length/env.length).toFixed(2),nan:d.some(x=>x!==x),einsaetze:an.length,einsatz_ms:an.slice(0,60)}};
+window.spektrogramm=(d,sr)=>{const N=1024,B=1100,H=420,c=document.createElement('canvas');c.width=B+60;c.height=H+30;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);
+ const re=new Float32Array(N),im=new Float32Array(N),fmin=60,fmax=Math.min(16000,sr/2);
+ const fft=()=>{for(let i=1,j=0;i<N;i++){let b=N>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}for(let l=2;l<=N;l<<=1){const w=-2*Math.PI/l;for(let i=0;i<N;i+=l)for(let k=0;k<l/2;k++){const c=Math.cos(w*k),s=Math.sin(w*k),a=i+k,b=a+l/2,x=re[b]*c-im[b]*s,y=re[b]*s+im[b]*c;re[b]=re[a]-x;im[b]=im[a]-y;re[a]+=x;im[a]+=y}}};
+ for(let x=0;x<B;x++){const o=Math.floor(x/B*Math.max(0,d.length-N));for(let i=0;i<N;i++){re[i]=(d[o+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/N));im[i]=0}fft();
+  for(let y=0;y<H;y+=2){const f=fmin*Math.pow(fmax/fmin,1-y/H),k=Math.min(N/2-1,Math.round(f*N/sr)),m=20*Math.log10(Math.hypot(re[k],im[k])/N*4+1e-9),v=Math.max(0,Math.min(1,(m+90)/80));g.fillStyle=`hsl(${260-220*v} 90% ${v*65}%)`;g.fillRect(x+60,y,1,2)}}
+ g.fillStyle='#fff';g.font='13px sans-serif';for(const f of[100,300,1000,3000,10000])g.fillText(f+' Hz',2,H*(1-Math.log(f/fmin)/Math.log(fmax/fmin))+4);const T=d.length/sr;for(let s=0;s<=T;s+=T>8?2:.5)g.fillText(s+' s',60+s/T*B,H+20);return c.toDataURL('image/png')};
+window.probeRendern=async()=>{const T=6,sr=48000,o=new OfflineAudioContext(1,T*sr,sr),k=new Klang(()=>({ctx:o,ziel:o.destination})),s=await e.probe(k,.05)||2,b=await o.startRendering(),d=b.getChannelData(0).slice(0,Math.floor(sr*Math.min(T,s+.4)));return{angegeben:s,...messen(d,sr),bild:spektrogramm(d,sr)}};
+window.aufnahme=()=>{const{ctx,ziel}=Haus.haus(),p=ctx.createScriptProcessor(4096,1,1),t=[];ziel.connect(p);p.connect(ctx.destination);p.onaudioprocess=x=>t.push(x.inputBuffer.getChannelData(0).slice());return()=>{ziel.disconnect(p);p.disconnect();const d=new Float32Array(t.length*4096);t.forEach((x,i)=>d.set(x,i*4096));return{...messen(d,ctx.sampleRate),bild:spektrogramm(d,ctx.sampleRate)}}}}
+</script></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Museum der verschwundenen Geräusche</title>
+<meta name="claude:search" content="Interaktives Klangmuseum mit zehn Geräten, deren Geräusche verschwunden sind: Schreibmaschine, Röhrenradio, Wählscheibentelefon, Fallblattanzeiger, Diaprojektor, Röhrenfernseher, Kassettenrekorder, Nadeldrucker, Diskettenlaufwerk und Modem. Man tippt sie im Regal an oder bedient sie in farbig gestrichenen Räumen selbst. Alle Klänge entstehen live per Web Audio, ohne Aufnahmen.">
+<meta name="description" content="Zehn Geräte, die man kaum noch hört, zum Selbstbedienen: von der Schreibmaschine bis zum 56k-Modem. Jeder Klang entsteht live im Browser.">
+<meta name="theme-color" content="#1b1712">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc400'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%231b1712'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffc400'/%3E%3Cg fill='%23ffc400'%3E%3Ccircle cx='16' cy='8.5' r='1.7'/%3E%3Ccircle cx='22.5' cy='12.2' r='1.7'/%3E%3Ccircle cx='22.5' cy='19.8' r='1.7'/%3E%3Ccircle cx='16' cy='23.5' r='1.7'/%3E%3Ccircle cx='9.5' cy='19.8' r='1.7'/%3E%3Ccircle cx='9.5' cy='12.2' r='1.7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="kern/museum.css">
+<link rel="stylesheet" href="exponate/schreibmaschine/schreibmaschine.css">
+<link rel="stylesheet" href="exponate/roehrenradio/roehrenradio.css">
+<link rel="stylesheet" href="exponate/waehlscheibe/waehlscheibe.css">
+<link rel="stylesheet" href="exponate/fallblatt/fallblatt.css">
+<link rel="stylesheet" href="exponate/diaprojektor/diaprojektor.css">
+<link rel="stylesheet" href="exponate/fernseher/fernseher.css">
+<link rel="stylesheet" href="exponate/kassette/kassette.css">
+<link rel="stylesheet" href="exponate/nadeldrucker/nadeldrucker.css">
+<link rel="stylesheet" href="exponate/diskette/diskette.css">
+<link rel="stylesheet" href="exponate/modem/modem.css">
+</head>
+<body>
+<header class="leiste">
+  <a href="#regal">Museum der <br>verschwundenen Geräusche</a>
+  <div class="regler">
+    <button id="stumm" type="button" aria-pressed="false" aria-label="Ton aus">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z" fill="currentColor"/><path class="an" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="weg" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <input id="lautstaerke" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Lautstärke">
+  </div>
+</header>
+<main>
+  <section class="foyer" id="regal">
+    <div class="titel">
+      <h1>Museum der verschwundenen Geräusche</h1>
+      <p>Zehn Geräte, die man kaum noch hört. Tippe eines an, und es macht sein Geräusch. In den Räumen darunter bedienst du jedes selbst. Nichts davon ist aufgenommen: Dein Browser berechnet jeden Klang in dem Moment, in dem du ihn auslöst.</p>
+    </div>
+    <div class="regale"></div>
+  </section>
+  <noscript><p class="ohne">Dieses Museum braucht JavaScript, denn die Geräusche entstehen erst beim Bedienen.</p></noscript>
+</main>
+<footer class="ausgang">
+  <h2>Wie ein Geräusch ohne Aufnahme entsteht</h2>
+  <div class="spalten">
+    <div><h3>Rauschen</h3><p>Reibung, Luft und Schläge enthalten fast alle Tonhöhen zugleich. Ein paar Millisekunden gefiltertes Rauschen sind schon ein Klick.</p><button type="button" data-baustein="rauschen">Rauschen anhören</button></div>
+    <div><h3>Resonanz</h3><p>Danach schwingt das Gehäuse nach. Blech, Bakelit und Holz unterscheiden sich darin, welche Töne sie wie lange halten.</p><button type="button" data-baustein="resonanz">Blech anschlagen</button></div>
+    <div><h3>Takt</h3><p>Erst der Rhythmus verrät das Gerät. Zehn Klicks pro Sekunde sind eine Wählscheibe, tausend ein Nadeldrucker.</p><button type="button" data-baustein="takt">Klicks beschleunigen</button></div>
+  </div>
+  <p class="hinweis">Die Geräte sind gezeichnete Nachbauten ohne Bezug zu Herstellern. Die Quellen stehen in jedem Raum.</p>
+</footer>
+<script src="kern/klang.js"></script>
+<script src="kern/museum.js"></script>
+<script src="exponate/schreibmaschine/schreibmaschine.js"></script>
+<script src="exponate/roehrenradio/roehrenradio.js"></script>
+<script src="exponate/waehlscheibe/waehlscheibe.js"></script>
+<script src="exponate/fallblatt/fallblatt.js"></script>
+<script src="exponate/diaprojektor/diaprojektor.js"></script>
+<script src="exponate/fernseher/fernseher.js"></script>
+<script src="exponate/kassette/kassette.js"></script>
+<script src="exponate/nadeldrucker/nadeldrucker.js"></script>
+<script src="exponate/diskette/diskette.js"></script>
+<script src="exponate/modem/modem.js"></script>
+<script>Museum.eroeffnen();</script>
+</body>
+</html>

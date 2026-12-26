@@ -1,0 +1,18 @@
+.x-waehlscheibe .szene{position:relative}
+.x-waehlscheibe svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.x-waehlscheibe svg text{font-family:inherit;pointer-events:none}
+.x-waehlscheibe .hoerer{cursor:grab;touch-action:none}
+.x-waehlscheibe .hoerer:active{cursor:grabbing}
+.x-waehlscheibe .ziffern{cursor:pointer;touch-action:none}
+.x-waehlscheibe .ziffer{touch-action:none}
+.x-waehlscheibe .hoerer:focus,.x-waehlscheibe .ziffer:focus{outline:none}
+.x-waehlscheibe .fokus{opacity:0;pointer-events:none}
+.x-waehlscheibe :focus-visible>.fokus{opacity:1}
+.x-waehlscheibe .finger,.x-waehlscheibe .zettel,.x-waehlscheibe .schnur{pointer-events:none}
+.x-waehlscheibe .klingel{position:absolute;right:0;top:49%;padding-inline:13px;font-size:15px}
+.x-waehlscheibe .ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.x-waehlscheibe .frisch{stroke-dasharray:1;animation:waehlscheibe-schreiben .38s ease-out both}
+@keyframes waehlscheibe-schreiben{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.x-waehlscheibe .schmal{margin-inline:calc(-1*var(--rand));overflow-x:clip}
+.x-waehlscheibe .schmal .klingel{right:14px;top:auto;bottom:16px}
+@media(prefers-reduced-motion:reduce){.x-waehlscheibe .frisch{animation:none}}

@@ -1,0 +1,39 @@
+.x-kassette{-webkit-tap-highlight-color:transparent}
+.x-kassette svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.x-kassette svg text{font-family:inherit;font-stretch:80%;font-weight:600;letter-spacing:.02em}
+.x-kassette .zeile{min-height:24px;margin:0 0 10px;font-size:17px;line-height:1.4;font-weight:600;text-align:center;text-wrap:balance}
+
+.x-kassette .taste,.x-kassette .klappe,.x-kassette .zaehler{cursor:pointer;touch-action:manipulation}
+.x-kassette .kappe{transition:transform .07s cubic-bezier(.5,0,.9,.6)}
+.x-kassette .schatten{opacity:0;transition:opacity .07s}
+.x-kassette .rein .kappe{transform:translateY(12px)}
+.x-kassette .rein .schatten{opacity:.3}
+.x-kassette .taste:not(.rein) .kappe{transition:transform .06s cubic-bezier(.2,1.7,.5,1)}
+.x-kassette .schmal .rein .kappe{transform:translateY(8px)}
+.x-kassette .taste[data-taste=auf].rein .kappe{transform:translateY(4px)}
+.x-kassette .zaehler:active .nullknopf .kappe{transform:translateY(2px)}
+.x-kassette .lampe.an{fill:#ff4a33}
+
+.x-kassette .kassette{pointer-events:none;outline:none}
+.x-kassette .kassette .seite-b,.x-kassette .kassette.b .seite-a{display:none}
+.x-kassette .kassette.b .seite-b{display:inline}
+.x-kassette .kassette.hand,.x-kassette .griffbereit .kassette{pointer-events:auto;cursor:grab;touch-action:none}
+.x-kassette .hand *,.x-kassette .griffbereit .kassette *,.x-kassette .stift *{touch-action:none}
+.x-kassette .kassette.hand:active{cursor:grabbing}
+.x-kassette .kassette.hand .dorn,.x-kassette .kassette:not(.hand) .wurf{display:none}
+.x-kassette .zupf{display:none;cursor:ns-resize}
+.x-kassette .hand .zupf{display:inline}
+.x-kassette .griffbereit .glas{pointer-events:none}
+.x-kassette .stift{cursor:grab;touch-action:none;outline:none}
+.x-kassette .stift:active{cursor:grabbing}
+.x-kassette .salat{pointer-events:none}
+.x-kassette .s1{fill:#3b2620;stroke:#1f130f;stroke-width:1.6;stroke-linejoin:round}
+.x-kassette .s2{fill:#7a5342}
+
+.x-kassette [tabindex]{outline:none}
+.x-kassette .fokus{fill:none;stroke:#fff;stroke-width:3;opacity:0;pointer-events:none}
+.x-kassette [tabindex]:focus-visible>.fokus,.x-kassette [tabindex]:focus-visible>g>.fokus{opacity:1;paint-order:stroke}
+.x-kassette .stift:focus-visible .fokus,.x-kassette .kassette:focus-visible>.fokus,.x-kassette .zupf:focus-visible .fokus{stroke:#1b1712}
+
+@container buehne (max-width:480px){.x-kassette .zeile{min-height:42px;margin-bottom:6px;font-size:15px;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){.x-kassette .kappe,.x-kassette .schatten{transition-duration:.01s}}

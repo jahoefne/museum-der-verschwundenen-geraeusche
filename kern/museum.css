@@ -1,0 +1,79 @@
+/* Eine feste Palette in beiden Themen: Die Wände des Museums sind gestrichen. */
+:root{color-scheme:light;--tinte:#1b1712;--gelb:#ffc400;--gelb-tief:#e5a800;--rand:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gelb);color:var(--tinte);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:750;font-stretch:125%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(31px,5vw,62px)}
+h2{font-size:clamp(29px,3vw,40px);hyphens:manual}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+button,input,select{font:inherit;color:inherit}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+
+/* Knopf des Hauses, auch für Exponate: <button class="knopf"> */
+.knopf,.ausgang button{min-height:44px;padding:9px 18px;border:0;border-radius:6px;background:var(--schrift,var(--tinte));color:var(--boden,var(--gelb));font-weight:650;cursor:pointer;touch-action:manipulation}
+.knopf:hover,.ausgang button:hover{opacity:.88}
+.knopf:active,.ausgang button:active{transform:translateY(1px)}
+
+.leiste{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:4px var(--rand);background:var(--tinte);color:#fff}
+.leiste a{font-weight:650;font-size:15px;line-height:1.2;text-decoration:none;padding:8px 0}
+.leiste br{display:none}
+:where(.leiste) .regler{display:flex;align-items:center;gap:6px;flex:none}
+:where(.leiste) .regler button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.leiste .weg,.leiste [aria-pressed=true] .an{display:none}:where(.leiste) .regler [aria-pressed=true] .weg{display:inline}
+:where(.leiste) .regler input{width:clamp(80px,16vw,150px);height:44px;margin:0;accent-color:var(--gelb);cursor:pointer}
+
+.foyer{background:var(--gelb);padding-top:clamp(28px,4.5vw,64px)}
+.titel{display:grid;gap:20px clamp(24px,5vw,72px);padding-inline:var(--rand);max-width:calc(1240px + 2*var(--rand));margin-inline:auto}
+.titel p{max-width:60ch}
+.brett{position:relative}
+.brett ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(12px,3vw,40px);list-style:none;margin:0 auto;padding:clamp(20px,3vw,40px) var(--rand) 0;max-width:calc(1240px + 2*var(--rand));align-items:end}
+.brett button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.brett button svg{display:block;width:100%;height:auto;max-width:230px;margin:auto;overflow:visible;transform-origin:50% 100%;transition:transform .15s}
+.brett button:hover svg{transform:translateY(-4px)}
+.brett .klingt svg{animation:zittern .09s linear infinite}
+@keyframes zittern{0%{transform:translate(0,0)}25%{transform:translate(-1.2px,-.8px)}50%{transform:translate(1px,0)}75%{transform:translate(-.6px,-1.2px)}}
+.brett .planke{position:relative;margin-top:-28px;padding:36px 0 14px;background:linear-gradient(transparent 28px,var(--gelb-tief) 0)}
+.brett .planke ul{padding-top:0;align-items:start}
+.brett .planke a{display:block;text-align:center;font-weight:600;font-size:15px;line-height:1.25;padding:10px 0;hyphens:manual}
+.brett li{position:relative;z-index:1}
+
+.welle{position:absolute;left:0;top:0;width:100%;height:56px;display:block;pointer-events:none}
+
+.raum{--wand:#555;--boden:#444;--schrift:#fff;background:var(--wand);color:var(--schrift);display:grid;grid-template-columns:var(--rand) minmax(0,1fr) var(--rand);grid-template-areas:". kopf ." ". buehne ." "boden boden boden" "text text text"}
+:where(.raum)>.kopf{grid-area:kopf;padding-top:clamp(40px,6vw,88px)}
+:where(.raum)>.kopf .zeit{font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.25;margin-top:10px;text-wrap:balance}
+:where(.raum)>.buehne{grid-area:buehne;position:relative;z-index:2;container:buehne/inline-size;width:100%;max-width:760px;margin:clamp(20px,3vw,36px) auto -18px;align-self:end;color:var(--schrift)}
+:where(.raum)>.buehne svg{max-width:100%}
+:where(.buehne svg){user-select:none;-webkit-user-select:none}
+:where(.raum)>.boden{grid-area:boden;position:relative;margin-top:-28px;padding:62px var(--rand) 26px;background:linear-gradient(transparent 28px,var(--boden) 28px)}
+:where(.raum)>.boden .innen{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;max-width:1240px;margin-inline:auto}
+:where(.raum)>.boden p{flex:0 1 auto;max-width:62ch;font-weight:550}
+:where(.raum)>.text{grid-area:text;background:var(--boden);padding:4px var(--rand) 44px;display:grid;gap:18px}
+:where(.raum)>.text p{max-width:62ch}
+:where(.raum)>.text summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+:where(.raum)>.text summary::before{content:"";border:5px solid transparent;border-left:8px solid;border-right:0;transition:transform .15s}
+:where(.raum)>.text [open] summary::before{transform:rotate(90deg)}
+:where(.raum)>.text details ul{margin:0;padding-left:18px;font-size:15px}
+:where(.raum)>.text details li{margin-bottom:6px;overflow-wrap:anywhere}
+
+.ausgang{padding:clamp(40px,6vw,88px) var(--rand) 44px;background:var(--gelb);color:var(--tinte)}
+.ausgang>*{max-width:1240px;margin-inline:auto}
+.spalten{display:grid;gap:28px clamp(24px,4vw,56px);margin-top:28px}
+.spalten p{margin:6px 0 14px;max-width:52ch}
+.hinweis{margin-top:40px;font-size:15px}
+.ohne{padding:24px var(--rand)}
+
+@media(max-width:480px){.leiste br{display:inline}.leiste a{font-size:14px}}
+@media(min-width:640px){.brett ul{grid-template-columns:repeat(5,minmax(0,1fr))}.spalten{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :where(.raum)>.text{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}:where(.raum)>.text .was,:where(.raum)>.text details{grid-column:1/-1}}
+@media(min-width:1000px){.titel{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end}}
+@media(min-width:1200px){
+  .raum{--aussen:max(var(--rand),calc((100% - 1240px)/2));grid-template-columns:var(--aussen) minmax(0,1.65fr) clamp(32px,4vw,64px) minmax(0,1fr) var(--aussen);grid-template-rows:auto 1fr auto;grid-template-areas:". kopf . text ." ". buehne . text ." "boden boden boden boden boden"}
+  .raum h2{font-size:clamp(38px,4vw,52px)}
+  :where(.raum)>.text{display:block;background:none;padding:clamp(48px,6.4vw,94px) 0 56px}
+  :where(.raum)>.text>*+*{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brett .klingt svg{animation:none}.brett button svg{transition:none}}

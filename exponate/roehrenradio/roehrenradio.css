@@ -1,0 +1,35 @@
+.x-roehrenradio svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.x-roehrenradio text{font-family:inherit;pointer-events:none}
+.x-roehrenradio [tabindex]{outline:none}
+.x-roehrenradio .fokus{fill:none;stroke:#fff;stroke-width:3;opacity:0;pointer-events:none}
+.x-roehrenradio .taste .fokus{stroke:#0f4c55}
+.x-roehrenradio :focus-visible>.fokus{opacity:1}
+
+.x-roehrenradio .taste{cursor:pointer;touch-action:manipulation}
+.x-roehrenradio .taste text{font-size:14px;font-weight:650;fill:#4a2212}
+.x-roehrenradio .hub{transition:transform .06s ease-in}
+.x-roehrenradio .tief .hub{transform:translateY(8px)}
+.x-roehrenradio .taste:active .hub{transform:translateY(10px)}
+.x-roehrenradio .wort{font-size:13px;font-weight:600;fill:#f6e7c2}
+
+.x-roehrenradio .dreh{cursor:grab;touch-action:none}
+.x-roehrenradio .dreh.zieht{cursor:grabbing}
+
+.x-roehrenradio .skala{cursor:ew-resize;touch-action:pan-y}
+.x-roehrenradio .skala text{font-size:13.5px;font-weight:600}
+.x-roehrenradio .skala .zahl text{font-size:12.6px;font-weight:500}
+.x-roehrenradio .lampe{opacity:0;transition:opacity .12s}
+.x-roehrenradio .an .lampe{opacity:1}
+.x-roehrenradio .zeile,.x-roehrenradio .linie{fill:#a08c66;transition:fill .12s}
+.x-roehrenradio .an .zeile,.x-roehrenradio .an .linie{fill:#b99a62}
+.x-roehrenradio .an.b-mw .zeile.mw,.x-roehrenradio .an.b-ukw .zeile.ukw{fill:#fff1cd}
+.x-roehrenradio .zeiger{fill:#b4552c;transition:fill .12s}
+.x-roehrenradio .an .zeiger{fill:#ff7a3c}
+
+@container buehne (max-width:480px){
+  .x-roehrenradio .taste text{font-size:12.5px}
+  .x-roehrenradio .wort{font-size:12.5px}
+  .x-roehrenradio .skala text{font-size:11.6px}
+  .x-roehrenradio .skala .zahl text{font-size:11.2px}
+}
+@media(prefers-reduced-motion:reduce){.x-roehrenradio .hub{transition:none}}

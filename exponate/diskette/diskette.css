@@ -1,0 +1,23 @@
+.x-diskette svg{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.x-diskette text{font-family:inherit;font-weight:600}
+.x-diskette .meldung{font-size:17px;fill:#f4ecd8}
+.x-diskette .spurzahl{font-size:17px;fill:#ffc400;font-variant-numeric:tabular-nums}
+.x-diskette .taste text{font-size:15px;fill:#6f6552;pointer-events:none}
+.x-diskette .druck{font-size:13.5px;fill:#7a6e54}
+.x-diskette .griff{cursor:pointer}
+.x-diskette .scheibe{cursor:grab;touch-action:none}
+.x-diskette .scheibe:active{cursor:grabbing}
+.x-diskette .schacht .scheibe{cursor:pointer}
+.x-diskette .schatten{pointer-events:none}
+.x-diskette .schnitt{pointer-events:none}
+.x-diskette .schlitten{cursor:ns-resize;touch-action:none}
+.x-diskette .leiste{cursor:ew-resize;touch-action:pan-y}
+.x-diskette .taste{touch-action:none}
+.x-diskette .taste.unten .hub{transform:translateY(4px)}
+.x-diskette .taste.unten .flaeche{fill:#ffd24a}
+.x-diskette .griff:focus{outline:none}
+.x-diskette .griff:focus-visible{outline:4px solid #1b1712;outline-offset:2px}
+.x-diskette .leiste:focus-visible{outline-offset:0}
+.x-diskette .taste:focus-visible{outline-color:#ffc400;outline-offset:-3px}
+.x-diskette .leise{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container buehne (max-width:480px){.x-diskette .meldung,.x-diskette .spurzahl{font-size:18.5px}}

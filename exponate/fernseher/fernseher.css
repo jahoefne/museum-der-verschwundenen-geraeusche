@@ -1,0 +1,21 @@
+.x-fernseher .rahmen{position:relative;width:100%}
+.x-fernseher .rahmen.schmal{max-width:400px;margin-inline:auto}
+.x-fernseher svg{position:relative;display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;pointer-events:none}
+.x-fernseher svg [role]{pointer-events:all;-webkit-tap-highlight-color:transparent}
+.x-fernseher canvas{position:absolute;background:linear-gradient(155deg,#75827a,#5d6a62)}
+.x-fernseher text{font-weight:600;font-size:13px;fill:#e9e0d0;text-anchor:middle;pointer-events:none}
+.x-fernseher .taste text{font-weight:750;font-size:19px;fill:#1b1712}
+.x-fernseher .taste,.x-fernseher .netz{cursor:pointer;touch-action:manipulation}
+.x-fernseher .schieber{cursor:ns-resize;touch-action:none}
+.x-fernseher .schmal .schieber{cursor:ew-resize;touch-action:pan-y}
+.x-fernseher .antenne{cursor:grab;touch-action:pan-y}
+.x-fernseher .antenne.greift{cursor:grabbing}
+.x-fernseher [role]:focus{outline:none}
+.x-fernseher .fokus{fill:none;stroke:#ffc400;stroke-width:3;visibility:hidden}
+.x-fernseher .antenne .fokus{stroke:#1b1712}
+.x-fernseher [role]:focus-visible>.fokus{visibility:visible}
+.x-fernseher .taste .kappe,.x-fernseher .netz .kappe{transition:transform .05s}
+.x-fernseher .taste .an{visibility:hidden}
+.x-fernseher .taste.leuchtet .an{visibility:visible}
+.x-fernseher .melder{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.x-fernseher .taste .kappe,.x-fernseher .netz .kappe{transition:none}}

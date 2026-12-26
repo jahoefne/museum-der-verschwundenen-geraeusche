@@ -1,0 +1,123 @@
+/* Eine Einheit --u ist eine Zeichnungseinheit der 740 breiten Szene. */
+.x-modem .szene{--u:calc(100cqw / 740);position:relative;height:calc(548 * var(--u));font-size:14px;line-height:1.3}
+.x-modem .szene>svg{position:absolute;display:block;max-width:none;overflow:visible}
+.x-modem .wand{inset:0;width:100%;height:100%}
+.x-modem .monitor{left:0;bottom:0;width:calc(500 * var(--u))}
+.x-modem .monitor.klein{display:none}
+.x-modem .modem{left:calc(510 * var(--u));bottom:0;width:calc(226 * var(--u));cursor:pointer;touch-action:manipulation}
+.x-modem .telefon{left:calc(524 * var(--u));top:calc(110 * var(--u));width:calc(202 * var(--u));cursor:pointer;touch-action:manipulation}
+.x-modem .modem text{font-size:14.5px;font-weight:600;font-stretch:80%;text-anchor:middle;fill:#e4dcd6}
+.x-modem .led .an{visibility:hidden}
+.x-modem .led.leuchtet .an{visibility:visible}
+.x-modem .wink{position:absolute;left:calc(524 * var(--u));width:calc(202 * var(--u));top:calc(34 * var(--u));margin:0;text-align:center;font-weight:600;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.x-modem[data-zustand=online] .wink{opacity:1}
+
+.x-modem .szene>svg:focus:not(:focus-visible){outline:none}
+
+/* Bildschirm */
+.x-modem .schirm{position:absolute;left:calc(34 * var(--u));top:calc(52 * var(--u));width:calc(432 * var(--u));height:calc(324 * var(--u));display:grid;grid-template-rows:46px minmax(0,1fr);overflow:hidden;border-radius:12px / 10px;background:#0b0e22;color:#1b1712}
+.x-modem .schirm p,.x-modem .schirm h4{margin:0}
+.x-modem .schirm button{border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation}
+.x-modem .schirm :focus-visible{outline:3px solid #ffc400;outline-offset:-3px;border-radius:0}
+.x-modem .glas{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.055) 0 24%,transparent 24% 29%,rgba(255,255,255,.035) 29% 33%,transparent 33%)}
+
+.x-modem .reiter{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px 5px 0;background:#8d8a9c}
+.x-modem .reiter button{background:#b9b6c2;color:#1b1712;font-weight:600;font-size:15px;border-top:2px solid #dddbe4}
+.x-modem .reiter button:disabled{color:#5e5b6b;cursor:default}
+.x-modem .reiter [aria-selected=true]{background:#e9e4d6;border-color:#fff}
+.x-modem [data-blatt=klang] .reiter [aria-selected=true]{background:#0b0e22;color:#fff;border-color:#4a4d74}
+
+.x-modem .blatt{display:none;min-height:0}
+.x-modem [data-blatt=wahl] .wahl,.x-modem [data-blatt=klang] .klang,.x-modem [data-blatt=seite] .seite{display:grid}
+
+.x-modem .wahl{grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:14px 18px 16px;background:#e9e4d6}
+.x-modem .nr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:600}
+.x-modem .nr b{font-size:27px;line-height:1.1;font-weight:700;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-modem .guete{display:grid;align-content:center;grid-template-rows:auto minmax(0,40px) 44px}
+.x-modem .guete p{display:flex;justify-content:space-between;gap:12px}
+.x-modem .guete b{font-weight:600}
+.x-modem .draht{width:100%;height:100%;max-height:40px}
+.x-modem .schirm input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.x-modem .schirm input::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,#1d4fa3 var(--w,50%),#bdb7a6 var(--w,50%))}
+.x-modem .schirm input::-moz-range-track{height:8px;background:linear-gradient(90deg,#1d4fa3 var(--w,50%),#bdb7a6 var(--w,50%))}
+.x-modem .schirm input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:30px;margin-top:-11px;border-radius:0;background:linear-gradient(90deg,#fff 0 2px,#cfcabb 2px 9px,#6d6757 9px 11px,#cfcabb 11px 18px,#8b8574 18px)}
+.x-modem .schirm input::-moz-range-thumb{width:20px;height:30px;border:0;border-radius:0;background:linear-gradient(90deg,#fff 0 2px,#cfcabb 2px 9px,#6d6757 9px 11px,#cfcabb 11px 18px,#8b8574 18px)}
+.x-modem .schirm input:focus-visible{outline-color:#1d4fa3;outline-offset:0}
+.x-modem .schirm input:disabled{opacity:.5;cursor:default}
+.x-modem .schirm .haupt{min-height:48px;background:#1d4fa3;color:#fff;font-weight:700;font-size:18px;border:solid;border-width:2px;border-color:#6c97dc #0f2f69 #0f2f69 #6c97dc}
+.x-modem .schirm .haupt:hover{background:#2459b4}
+.x-modem .schirm .haupt:active,.x-modem .schirm .haupt.gedrueckt{border-color:#0f2f69 #6c97dc #6c97dc #0f2f69;background:#163d80}
+
+.x-modem .klang{grid-template-rows:minmax(0,1fr) auto;color:#fff}
+.x-modem .sicht{position:relative;min-height:0;overflow:hidden}
+.x-modem .rolle{height:100%;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.x-modem .rolle::-webkit-scrollbar{display:none}
+.x-modem .streifen{position:relative;height:100%;overflow:hidden}
+.x-modem .streifen canvas{position:absolute;left:0;top:0;height:calc(100% - 24px);display:block}
+.x-modem .nadel{position:absolute;left:0;top:0;width:2px;height:calc(100% - 24px);background:#fff;display:none;pointer-events:none}
+.x-modem .hz{position:absolute;inset:0 auto 24px 0;width:100%;pointer-events:none;font-size:12px;line-height:1;font-weight:600}
+.x-modem .hz span{position:absolute;left:0;width:100%;border-top:1px solid rgba(255,255,255,.2)}
+.x-modem .hz b{position:absolute;left:0;top:-9px;padding:2px 5px 3px;background:#0b0e22;font-weight:600}
+.x-modem .hz span:nth-child(1){top:19.7%}
+.x-modem .hz span:nth-child(2){top:47.9%}
+.x-modem .hz span:nth-child(3){top:76.1%}
+.x-modem .schirm .phase{position:absolute;top:0;height:100%;background:none;color:#fff;text-align:left;border-left:1px solid rgba(255,255,255,.28)}
+.x-modem .schirm .phase:disabled{cursor:default}
+.x-modem .phase span{position:absolute;left:0;right:0;bottom:0;height:24px;padding:5px 0 0 5px;border-top:4px solid var(--c);font-size:12px;line-height:15px;font-weight:600;font-stretch:82%;white-space:nowrap;background:#0b0e22}
+.x-modem [data-wer=amt]{--c:#c9b8f0}
+.x-modem [data-wer=ich]{--c:#ffc400}
+.x-modem [data-wer=dort]{--c:#6fd0c9}
+.x-modem [data-wer=beide]{--c:#fff}
+.x-modem .schirm .phase[data-wer=beide] span{border-image:repeating-linear-gradient(90deg,#ffc400 0 8px,#6fd0c9 8px 16px) 4}
+.x-modem .mit-wahl .phase{background:rgba(11,14,34,.6)}
+.x-modem .mit-wahl .phase[aria-pressed=true]{background:none}
+.x-modem .mit-wahl .phase[aria-pressed=true] span{background:#2b2f5c}
+.x-modem .fertig .phase:hover{background:rgba(255,255,255,.08)}
+.x-modem .unter{display:flex;align-items:center;gap:10px;min-height:96px;padding:8px 8px 10px 14px;background:#161a3a}
+.x-modem .satz{flex:1}
+.x-modem .wer{font-size:13px;font-weight:600;color:var(--c,#cfd2ec)}
+.x-modem .frage{font-size:21px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.x-modem .fach{margin-top:3px!important;font-size:13px;line-height:1.3;color:#d5d8ee}
+.x-modem .tasten{display:none;gap:4px}
+.x-modem .fertig .tasten{display:flex}
+.x-modem .schirm .tasten button{width:44px;height:44px;display:grid;place-items:center;background:#2b2f5c;color:#fff}
+.x-modem .tasten svg{width:22px}
+.x-modem .schirm .tasten button:hover{background:#3b4078}
+
+.x-modem .seite{position:relative;grid-template-rows:minmax(0,1fr) 26px;background:#f3e6c4}
+.x-modem .blatt-innen{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:14px;padding:14px;min-height:0}
+.x-modem .links{display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.3}
+.x-modem .links h4{font-size:23px;line-height:1;font-weight:750;font-stretch:110%;color:#a8321f}
+.x-modem .links .neu{color:#1d4fa3;font-weight:600}
+.x-modem .zaehler{display:flex;gap:1px;margin-top:auto!important}
+.x-modem .zaehler i{font-style:normal;font-weight:700;font-size:13px;line-height:20px;width:14px;text-align:center;background:#1b1712;color:#f3e6c4}
+.x-modem .rahmen{background:#ddd0aa;min-height:0}
+.x-modem .foto{display:block;width:100%;height:100%}
+.x-modem .fuss{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 12px;background:#c4c1cf;font-size:13px;line-height:1;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-modem .meldung{position:absolute;left:50%;top:50%;width:min(320px,calc(100% - 24px));transform:translate(-50%,-54%);padding:14px 16px 16px;background:#e9e4d6;border:solid;border-width:3px;border-color:#fff #6d6757 #6d6757 #fff}
+.x-modem .meldung[hidden]{display:none}
+.x-modem .meldung .m1{font-size:18px;font-weight:700;margin-bottom:4px}
+.x-modem .meldung div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.x-modem .schirm .meldung button{min-height:44px;background:#1d4fa3;color:#fff;font-weight:650;font-size:14px}
+.x-modem .schirm .meldung button:hover{background:#2459b4}
+
+@container buehne (max-width:480px){
+  .x-modem .szene{height:456px}
+  .x-modem .wand,.x-modem .monitor.gross{display:none}
+  .x-modem .monitor.klein{display:block;width:100%;top:0;bottom:auto}
+  .x-modem .schirm{left:calc(100cqw * 14 / 324);top:calc(100cqw * 26 / 324);width:calc(100cqw * 296 / 324);height:calc(100cqw * 262 / 324);grid-template-rows:49px minmax(0,1fr);border-radius:9px / 8px}
+  .x-modem .modem{left:0;width:calc(100cqw * 196 / 324)}
+  .x-modem .telefon{left:auto;right:0;top:auto;bottom:0;width:calc(100cqw * 124 / 324)}
+  .x-modem .wink{display:none}
+  .x-modem .wahl{padding:10px 12px 12px;gap:2px}
+  .x-modem .nr b{font-size:22px}
+  .x-modem .fertig .tasten{display:none}
+  .x-modem .unter{min-height:92px;padding:6px 10px 8px 12px}
+  .x-modem .frage{font-size:19px}
+  .x-modem .blatt-innen{gap:10px;padding:10px}
+  .x-modem .links h4{font-size:19px}
+  .x-modem .links{gap:7px;font-size:13px}
+  .x-modem .zaehler i{width:12px}
+  .x-modem .fuss{padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){.x-modem .wink{transition:none}}

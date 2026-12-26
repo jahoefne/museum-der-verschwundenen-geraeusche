@@ -1,0 +1,39 @@
+.x-diaprojektor .saal{position:relative;aspect-ratio:740/600;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.x-diaprojektor .saal.schmal{aspect-ratio:324/478}
+.x-diaprojektor .wand,.x-diaprojektor .geraet{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.x-diaprojektor .geraet{pointer-events:none}
+.x-diaprojektor :is(.objektiv,.wippe,.magazin,.druck){pointer-events:auto;cursor:pointer;touch-action:manipulation}
+
+.x-diaprojektor .geraet [tabindex]:focus{outline:none}
+.x-diaprojektor .geraet [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.x-diaprojektor .objektiv{cursor:ew-resize;touch-action:none}
+.x-diaprojektor .magazin{cursor:ns-resize;touch-action:none}
+
+/* Projiziertes Bild: Lampe glimmt an, die Blende schließt hart. Der Blur ist die Unschärfe des Objektivs. */
+.x-diaprojektor .wurf{position:absolute;opacity:0;transition:opacity .25s}
+.x-diaprojektor .an .wurf{opacity:1;transition:opacity .5s ease-in}
+.x-diaprojektor .blende{width:100%;height:100%;transition:opacity .045s linear}
+.x-diaprojektor .dia{display:block;width:100%;height:100%;overflow:visible}
+.x-diaprojektor .abglanz,.x-diaprojektor .hof,.x-diaprojektor .strahl,.x-diaprojektor .raumlicht{opacity:0;transition:opacity .06s linear}
+.x-diaprojektor .strahl .aussen{fill:var(--strahl);opacity:.2}
+.x-diaprojektor .strahl .innen{fill:var(--strahl);opacity:.15}
+.x-diaprojektor .staub circle{fill:#fffbea}
+.x-diaprojektor .glut{transition:fill 7s cubic-bezier(.1,.5,.3,1)}
+.x-diaprojektor .an .glut{fill:#ffb03b;transition:fill .5s}
+
+.x-diaprojektor .geraet text{font-size:14px;font-weight:600;fill:#f0ebf2}
+.x-diaprojektor .schmal .geraet text{font-size:17.5px;font-weight:650}
+.x-diaprojektor .geraet :is(.etikett,.liste text){font-family:"Bradley Hand","Segoe Print","Ink Free","Noteworthy","Dancing Script",cursive;fill:#3a3352;font-weight:600}
+.x-diaprojektor .geraet .etikett{font-size:14.5px}
+.x-diaprojektor .schmal .geraet .etikett{font-size:16.5px}
+.x-diaprojektor .geraet .liste text{font-size:13.2px}
+.x-diaprojektor .geraet .liste .jetzt{fill:#a5341f}
+.x-diaprojektor .wippe .an,.x-diaprojektor .wippe[aria-checked=true] .aus{display:none}
+.x-diaprojektor .wippe[aria-checked=true] .an{display:inline}
+.x-diaprojektor .druck.gedrueckt .kappe{transform:translateY(2.5px)}
+.x-diaprojektor .kabel{fill:none;stroke:#6e6178;stroke-width:3;stroke-linecap:round}
+.x-diaprojektor .kabel.tiefe{stroke:#17121b;stroke-width:6.5}
+.x-diaprojektor .tisch,.x-diaprojektor .schmal .kasten{display:none}
+.x-diaprojektor .schmal .tisch{display:inline}
+.x-diaprojektor .leise{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.x-diaprojektor :is(.wurf,.an .wurf,.blende,.abglanz,.hof,.strahl,.raumlicht){transition:none}}
