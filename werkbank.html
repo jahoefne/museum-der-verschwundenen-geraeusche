@@ -6,12 +6,12 @@
 <script src="kern/klang.js"></script><script src="kern/museum.js"></script>
 <script>document.write(`<script src="exponate/${X}/${X}.js"><\/script>`)</script>
 <script>
-{const e=Museum.exponate.get(X);Museum.regal([e],document.querySelector('.regale'),5);window.R=Museum.raum(e);Museum.start();
+{const e=Museum.exponate.get(X);Museum.regal([['Regal',[e]]],document.querySelector('.regale'));window.R=Museum.raum(e);Museum.start();
 /* Messung für werkzeug/pruefe.mjs */
 window.messen=(d,sr)=>{let peak=0,n=Math.floor(sr*.02),env=[];for(let i=0;i+n<d.length;i+=n){let s=0;for(let j=i;j<i+n;j++){const a=Math.abs(d[j]);if(a>peak)peak=a;s+=a*a}env.push(Math.sqrt(s/n))}
  const db=x=>+(20*Math.log10(x||1e-9)).toFixed(1),laut=env.filter(x=>x>peak*.02),rms=Math.sqrt(laut.reduce((a,x)=>a+x*x,0)/(laut.length||1));
- const h=Math.floor(sr*.001),kurz=[];for(let i=0;i+h<d.length;i+=h){let s=0;for(let j=i;j<i+h;j++)s+=d[j]*d[j];kurz.push(Math.sqrt(s/h))}
- const an=[];let ruhe=0;for(let i=0;i<kurz.length;i++){if(kurz[i]>peak*.12&&kurz[i]>ruhe*2.2&&(!an.length||i-an.at(-1)>8))an.push(i);ruhe=ruhe*.9+kurz[i]*.1}
+ const h=Math.floor(sr*.001),kurz=[],al=Math.exp(-2*Math.PI*900/sr);let hx=0,hy=0,hp=0;for(let i=0;i+h<d.length;i+=h){let s=0;for(let j=i;j<i+h;j++){hy=al*(hy+d[j]-hx);hx=d[j];s+=hy*hy}const r=Math.sqrt(s/h);if(r>hp)hp=r;kurz.push(r)}
+ const an=[];let ruhe=0;/* Einsätze am hochpassgefilterten Signal, damit Brummen nicht mitzählt */for(let i=0;i<kurz.length;i++){if(kurz[i]>hp*.14&&kurz[i]>ruhe*2.2&&(!an.length||i-an.at(-1)>8))an.push(i);ruhe=ruhe*.9+kurz[i]*.1}
  return{dauer:+(d.length/sr).toFixed(2),spitze_dB:db(peak),rms_aktiv_dB:db(rms),aktiv_anteil:+(laut.length/env.length).toFixed(2),nan:d.some(x=>x!==x),einsaetze:an.length,einsatz_ms:an.slice(0,60)}};
 window.spektrogramm=(d,sr)=>{const N=1024,B=1100,H=420,c=document.createElement('canvas');c.width=B+60;c.height=H+30;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);
  const re=new Float32Array(N),im=new Float32Array(N),fmin=60,fmax=Math.min(16000,sr/2);

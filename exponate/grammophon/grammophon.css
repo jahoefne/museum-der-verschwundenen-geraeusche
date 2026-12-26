@@ -1,0 +1,11 @@
+.x-grammophon svg{display:block;width:100%;height:auto;overflow:visible}
+.x-grammophon .tipp{position:absolute;right:0;top:2%;width:36%;font-weight:600;font-size:17px;line-height:1.35;text-wrap:pretty}
+.x-grammophon [tabindex]{cursor:pointer}
+.x-grammophon .kurbel,.x-grammophon .platte{cursor:grab;touch-action:none}
+.x-grammophon .arm{cursor:ew-resize;touch-action:none}
+.x-grammophon .zieht{cursor:grabbing}
+.x-grammophon .fang{fill:transparent}
+@container buehne (max-width:480px){
+  .x-grammophon .tipp{position:static;width:auto;min-height:4.05em;margin-bottom:6px;font-size:16px}
+  .x-grammophon svg{width:calc(100% + 28px);max-width:none;margin-inline:-14px}
+}

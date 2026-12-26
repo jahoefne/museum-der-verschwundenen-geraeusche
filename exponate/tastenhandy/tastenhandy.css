@@ -1,0 +1,61 @@
+/* Eine Einheit --u ist eine Zeichnungseinheit der 740 breiten Szene. */
+.x-tastenhandy .szene{--u:calc(100cqw / 740);position:relative;height:calc(600 * var(--u));color:#1b1712}
+.x-tastenhandy .szene>svg{position:absolute;display:block;max-width:none;overflow:visible}
+.x-tastenhandy .tisch{inset:0;width:100%;height:100%}
+.x-tastenhandy .tisch.klein{display:none}
+.x-tastenhandy .radio{left:calc(24 * var(--u));top:0;width:calc(330 * var(--u))}
+.x-tastenhandy .handy{--x:.565;--b:calc(209 * var(--u));left:calc(var(--x) * (100% - var(--b)));bottom:calc(42 * var(--u));width:var(--b);transform-origin:50% 60%}
+
+/* Handy */
+.x-tastenhandy .griff{cursor:grab;touch-action:none}
+.x-tastenhandy .griff:active{cursor:grabbing}
+.x-tastenhandy .taste{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.x-tastenhandy .taste text{fill:#2a2350;pointer-events:none}
+.x-tastenhandy .zahl{font-size:20px;font-weight:700}
+.x-tastenhandy .abc{font-size:13px;font-weight:600;font-stretch:75%;text-anchor:end}
+.x-tastenhandy .taste.unten .kappe{transform:translateY(2.5px)}
+.x-tastenhandy .taste.unten .kappe>rect:nth-of-type(2){fill:#c9c5da}
+.x-tastenhandy .taste:focus-visible,.x-tastenhandy .griff:focus-visible{outline:3px solid #1b1712;outline-offset:1px;border-radius:8px}
+.x-tastenhandy .glas{fill:#dab764;transition:fill .25s}
+.x-tastenhandy .glas.an{fill:#ffc04a}
+.x-tastenhandy .pixel{fill:#2b1a05}
+.x-tastenhandy .geist{opacity:.2}
+.x-tastenhandy .cursor{fill:#2b1a05;animation:tastenhandy-blink 1s steps(1) infinite}
+.x-tastenhandy .wellen{visibility:hidden}
+.x-tastenhandy .funkt .wellen{visibility:visible}
+
+/* Radiowecker */
+.x-tastenhandy .schlummer{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.x-tastenhandy .schlummer.unten .kappe{transform:translateY(2px)}
+.x-tastenhandy .knopfrad{cursor:grab;touch-action:none}
+.x-tastenhandy .radio :focus-visible{outline:3px solid #1b1712;outline-offset:0;border-radius:8px}
+.x-tastenhandy .lampe{fill:#4a1512}
+.x-tastenhandy .an .lampe{fill:#ff4a36}
+.x-tastenhandy .druck{font-size:13px;font-weight:600;fill:#c9766b}
+.x-tastenhandy .doppelpunkt{animation:tastenhandy-blink 2s steps(1) infinite}
+.x-tastenhandy .stoert .lautsprecher{animation:tastenhandy-zittern .05s linear infinite}
+
+/* Merkzettel */
+.x-tastenhandy .zettel{position:absolute;left:calc(34 * var(--u));top:calc(218 * var(--u));width:calc(238 * var(--u));padding:16px 18px 18px;transform:rotate(-2deg);line-height:1.35}
+.x-tastenhandy .zettel::before,.x-tastenhandy .zettel::after{content:"";position:absolute;z-index:-1;inset:0;background:#fffbe9}
+.x-tastenhandy .zettel::before{inset:6px -7px -7px 6px;background:rgba(0,0,0,.22)}
+.x-tastenhandy .rat{min-height:5.4em;margin:0;font-size:17px;font-weight:550}
+.x-tastenhandy .wer{display:grid;gap:8px;margin-top:10px}
+.x-tastenhandy .zettel .knopf{background:#4a398f;color:#fff}
+.x-tastenhandy .ansage{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+
+@container buehne (max-width: 480px){
+  .x-tastenhandy .szene{--u:calc(100cqw / 324);height:calc(480 * var(--u))}
+  .x-tastenhandy .tisch.gross{display:none}
+  .x-tastenhandy .tisch.klein{display:block}
+  .x-tastenhandy .radio{left:calc(4 * var(--u));width:calc(198 * var(--u))}
+  .x-tastenhandy .druck{display:none}
+  .x-tastenhandy .handy{--b:calc(200 * var(--u));bottom:calc(10 * var(--u))}
+  .x-tastenhandy .zettel{left:calc(4 * var(--u));top:calc(116 * var(--u));width:calc(112 * var(--u));padding:9px 8px 10px}
+  .x-tastenhandy .rat{min-height:9.5em;font-size:14px;line-height:1.3}
+  .x-tastenhandy .zettel .knopf{padding:6px 4px;font-size:14px}
+}
+
+@keyframes tastenhandy-blink{50%{opacity:0}}
+@keyframes tastenhandy-zittern{0%{transform:translate(0,0)}35%{transform:translate(.9px,-.7px)}70%{transform:translate(-.8px,.6px)}}
+@media(prefers-reduced-motion:reduce){.x-tastenhandy .cursor,.x-tastenhandy .doppelpunkt,.x-tastenhandy .stoert .lautsprecher{animation:none}}

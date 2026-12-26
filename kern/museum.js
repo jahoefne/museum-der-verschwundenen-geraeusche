@@ -2,22 +2,50 @@
 (() => {
   'use strict';
 
-  /* Wandfarben und Reihenfolge gehören dem Haus, nicht dem Exponat. [wand, boden, schrift] */
-  const RAEUME = {
-    schreibmaschine: ['#a8321f', '#8a2717', '#ffffff'],
-    roehrenradio:    ['#0f4c55', '#0a3a42', '#ffffff'],
-    waehlscheibe:    ['#f26b21', '#dd5a13', '#1b1712'],
-    fallblatt:       ['#1d4fa3', '#163d80', '#ffffff'],
-    diaprojektor:    ['#2b1b33', '#1d1124', '#ffffff'],
-    fernseher:       ['#f0afa6', '#dd978d', '#1b1712'],
-    kassette:        ['#1fb5b0', '#189a95', '#1b1712'],
-    nadeldrucker:    ['#c9b8f0', '#b09cdf', '#1b1712'],
-    diskette:        ['#c22a5c', '#9e1e49', '#ffffff'],
-    modem:           ['#14183a', '#0c0f28', '#ffffff']
-  };
+  /* Säle, Reihenfolge und Wandfarben gehören dem Haus, nicht dem Exponat. id: [wand, boden, schrift] */
+  const HELL = '#ffffff', DUNKEL = '#1b1712';
+  const SAELE = [
+    ['Wohnzimmer', {
+      grammophon:      ['#6e1731', '#580f26', HELL],
+      roehrenradio:    ['#0f4c55', '#0a3a42', HELL],
+      fernseher:       ['#f0afa6', '#dd978d', DUNKEL],
+      diaprojektor:    ['#2b1b33', '#1d1124', HELL],
+      kassette:        ['#1fb5b0', '#189a95', DUNKEL] }],
+    ['Küche und Hinterhof', {
+      kohleofen:       ['#d9795d', '#c96a4e', DUNKEL],
+      kaffeemuehle:    ['#2a6592', '#1f5079', HELL],
+      naehmaschine:    ['#f2c2d0', '#e0a5b7', DUNKEL],
+      wecker:          ['#3b2f6b', '#2d2354', HELL],
+      teppichklopfer:  ['#a5d3e4', '#86b9cf', DUNKEL] }],
+    ['Büro', {
+      schreibmaschine: ['#a8321f', '#8a2717', HELL],
+      rechenmaschine:  ['#2f5d50', '#244a3f', HELL],
+      nadeldrucker:    ['#c9b8f0', '#b09cdf', DUNKEL],
+      rohrpost:        ['#20406f', '#183259', HELL],
+      diskette:        ['#c22a5c', '#9e1e49', HELL] }],
+    ['Am Draht', {
+      morsetaste:      ['#bfe0cf', '#a3cbb7', DUNKEL],
+      klappenschrank:  ['#5a2d5c', '#472149', HELL],
+      waehlscheibe:    ['#f26b21', '#dd5a13', DUNKEL],
+      modem:           ['#14183a', '#0c0f28', HELL],
+      tastenhandy:     ['#b4cf3a', '#9db82a', DUNKEL] }],
+    ['Unterwegs', {
+      dampflok:        ['#f5c9a3', '#dfae84', DUNKEL],
+      fallblatt:       ['#1d4fa3', '#163d80', HELL],
+      nebelhorn:       ['#86a1aa', '#6f8d98', DUNKEL],
+      moped:           ['#7ccfc0', '#62b6a6', DUNKEL],
+      zapfsaeule:      ['#5aa7e0', '#468fc8', DUNKEL] }],
+    ['Fabrik, Laden und Rummel', {
+      webstuhl:        ['#b5482a', '#963920', HELL],
+      setzmaschine:    ['#efe38a', '#dccd68', DUNKEL],
+      registrierkasse: ['#4a2f8a', '#392370', HELL],
+      drehorgel:       ['#ee6a5f', '#dc5a50', DUNKEL],
+      flipper:         ['#1c1233', '#120a24', HELL] }]
+  ];
+  const RAEUME = Object.assign({}, ...SAELE.map(s => s[1]));
   const exponate = new Map(), wellen = [], ruhig = matchMedia('(prefers-reduced-motion:reduce)');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
-  const trennbar = n => n.replace(/(Schreib|scheiben|blatt|Röhren|etten)(?=[a-z]{5})/, '$1\u00ad');
+  const trennbar = n => n.replace(/(Schreib|scheiben|blatt|Röhren|etten|Rechen|Registrier|Klappen|Teppich|Dampf|[Ss]etz|[Nn]äh|[Kk]affee|Tasten)(?=[a-zäöü]{4})/, '$1\u00ad');
   const neu = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
   /* Die Welle: Kante von Brett oder Boden, die mit dem Klang des Geräts schwingt. */
@@ -49,23 +77,21 @@
   let aktiv = null;
   function dran(stiller) { if (aktiv && aktiv !== stiller) aktiv(); aktiv = stiller; }
 
-  /* Fünf Geräte je Brett, auf dem Telefon zwei. */
-  function regal(liste, ziel, n) {
-    ziel.replaceChildren(); wellen.splice(0, Infinity, ...wellen.filter(w => !w.brett));
-    for (let i = 0; i < liste.length; i += n) {
-      const klaenge = [], brett = neu(`<div class="brett"><ul></ul><div class="planke"><ul></ul></div></div>`), [oben, unten] = brett.querySelectorAll('ul');
-      for (const e of liste.slice(i, i + n)) {
-        const k = Haus.klang(), li = neu(`<li><button type="button" aria-label="${esc(e.name)} anhören">${e.mini}</button></li>`), b = li.firstElementChild;
+  /* Ein Brett je Saal. Auf dem Telefon lässt es sich seitlich wischen. saele: [[titel, [exponat, ...]], ...] */
+  function regal(saele, ziel) {
+    for (const [titel, liste] of saele) {
+      const klaenge = [], brett = neu(`<div class="brett"><h2>${esc(titel)}</h2><div class="planke"></div><div class="lauf"><ul></ul></div></div>`), ul = brett.querySelector('ul');
+      for (const e of liste) {
+        const k = Haus.klang(), li = neu(`<li><button type="button" aria-label="${esc(e.name)} anhören">${e.mini}</button><a href="#${e.id}">${esc(trennbar(e.name))}</a></li>`), b = li.firstElementChild;
         let ende; const still = () => { clearTimeout(ende); b.classList.remove('klingt'); k.ruhe(); };
         b.onclick = async () => {
           if (b.classList.contains('klingt')) return still();
           dran(still); b.classList.add('klingt');
           try { await k.wecken(); const s = await e.probe(k, k.jetzt + 0.06); ende = setTimeout(still, (s || 2) * 1000 + 250); } catch (f) { console.error(e.id, f); still(); }
         };
-        klaenge.push(k); oben.append(li); unten.append(neu(`<li><a href="#${e.id}">${esc(trennbar(e.name))}</a></li>`));
+        klaenge.push(k); ul.append(li);
       }
-      ziel.append(brett);
-      welle(brett.querySelector('.planke'), '#e5a800', klaenge).brett = true;
+      ziel.append(brett); welle(brett.querySelector('.planke'), '#e5a800', klaenge);
     }
   }
 
@@ -98,12 +124,12 @@
       <div class="boden"><div class="innen"><p>${esc(e.bedienung)}</p><button type="button" class="knopf">Vorführen</button></div></div></section>`);
     document.querySelector('main').append(sek);
     const buehne = sek.querySelector('.buehne'), knopf = sek.querySelector('.boden .knopf'); let geraet = {};
-    const still = () => { knopf.textContent = 'Vorführen'; laeuft = 0; try { geraet.ruhe?.(); } catch (f) { console.error(e.id, f); } k.ruhe(); };
+    const still = eingriff => { knopf.textContent = 'Vorführen'; laeuft = 0; try { geraet.ruhe?.({ eingriff: eingriff === true }); } catch (f) { console.error(e.id, f); } k.ruhe(); };
     let laeuft = 0;
     try { geraet = e.aufbau(buehne, k) || {}; } catch (f) { console.error(e.id, f); }
     ziehbar(buehne);
     /* Jede Bedienung am Gerät weckt den Ton und bringt die anderen zum Schweigen. */
-    for (const art of ['pointerdown', 'keydown']) buehne.addEventListener(art, () => { if (laeuft) still(); dran(still); k.wecken(); }, true);
+    for (const art of ['pointerdown', 'keydown']) buehne.addEventListener(art, () => { if (laeuft) still(true); dran(still); k.wecken(); }, true);
     knopf.onclick = async () => {
       if (laeuft) return still();
       dran(still); still(); const nr = laeuft = performance.now(); knopf.textContent = 'Anhalten';
@@ -115,13 +141,21 @@
     return { knopf, k, geraet, buehne, still };
   }
 
+  /* Raumwahl in der Leiste: springt zum Raum und zeigt an, wo man gerade steht. */
+  function wegweiser(saele) {
+    const w = document.getElementById('raumwahl');
+    w.append(...saele.map(([titel, liste]) => neu(`<optgroup label="${esc(titel)}">${liste.map(e => `<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`)));
+    w.onchange = () => { const z = document.getElementById(w.value); history.replaceState(null, '', '#' + w.value); z.scrollIntoView({ behavior: 'instant' }); };
+    const hier = new IntersectionObserver(x => { for (const e of x) if (e.isIntersecting) w.value = e.target.id; }, { rootMargin: '-45% 0px -54% 0px' });
+    document.querySelectorAll('#regal,.raum').forEach(r => hier.observe(r));
+  }
+
   window.Museum = {
-    RAEUME, raum, regal, exponate,
+    SAELE, RAEUME, raum, regal, exponate,
     exponat(e) { exponate.set(e.id, e); },
     eroeffnen() {
-      const liste = Object.keys(RAEUME).map(id => exponate.get(id)).filter(Boolean);
-      const breit = matchMedia('(min-width:640px)'), stellen = () => { dran(null); regal(liste, document.querySelector('.regale'), breit.matches ? 5 : 2); };
-      stellen(); breit.onchange = stellen; this.raeume = liste.map(raum); this.start();
+      const saele = SAELE.map(([titel, r]) => [titel, Object.keys(r).map(id => exponate.get(id)).filter(Boolean)]).filter(s => s[1].length);
+      regal(saele, document.querySelector('.regale')); this.raeume = saele.flatMap(s => s[1]).map(raum); this.start(); wegweiser(saele);
       const st = document.getElementById('stumm'), la = document.getElementById('lautstaerke');
       try { const v = parseFloat(localStorage.getItem('museum-laut')); if (v >= 0 && v <= 1) la.value = v; } catch {}
       Haus.lautstaerke(+la.value);

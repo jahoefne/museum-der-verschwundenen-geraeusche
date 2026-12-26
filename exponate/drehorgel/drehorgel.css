@@ -1,0 +1,28 @@
+.x-drehorgel .orgel svg{display:block;width:100%;height:auto;overflow:visible}
+.x-drehorgel .ansage{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:0 8px 6px;font-weight:600;font-size:17px;line-height:1.25;text-align:center;text-wrap:balance}
+.x-drehorgel .ansage.schmaler{padding-right:150px;justify-content:flex-start;text-align:left}
+.x-drehorgel .neu{position:absolute;right:0;top:0}
+.x-drehorgel .neu[hidden]{display:none}
+.x-drehorgel text{font-size:13px;font-weight:650;font-stretch:88%}
+.x-drehorgel .weise{font-size:16px;font-weight:700;font-stretch:100%}
+.x-drehorgel .rolle text{text-anchor:middle}
+.x-drehorgel .rolle,.x-drehorgel .zug,.x-drehorgel .hut{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.x-drehorgel .rolle .leer,.x-drehorgel .rolle.drin .voll{display:none}
+.x-drehorgel .rolle.drin .leer{display:inline}
+.x-drehorgel .rolle:hover .voll{transform:translateY(-3px)}
+.x-drehorgel .kurbel{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.x-drehorgel .kurbel.gefasst{cursor:grabbing}
+.x-drehorgel .band{cursor:crosshair;touch-action:pan-y}
+.x-drehorgel .band.stanzbar{touch-action:none}
+.x-drehorgel .zug .knauf{transition:transform .12s}
+.x-drehorgel .zug.rein .knauf{transform:translateX(-9px)}
+.x-drehorgel .pfeife.an .glanz{opacity:.55}
+.x-drehorgel g:focus:not(:focus-visible){outline:none}
+.x-drehorgel g:focus-visible{outline:3px solid #1b1712;outline-offset:2px;border-radius:4px}
+@container buehne (max-width:480px){
+  .x-drehorgel .ansage{min-height:40px;font-size:15px;line-height:18px;padding:0 0 4px}
+  .x-drehorgel .ansage.schmaler{padding-right:118px}
+  .x-drehorgel .zug.rein .knauf{transform:translateX(-5px)}
+  .x-drehorgel .neu{padding:9px 10px;font-size:15px;min-height:44px;top:-8px}
+}
+@media(prefers-reduced-motion:reduce){.x-drehorgel .zug .knauf{transition:none}}

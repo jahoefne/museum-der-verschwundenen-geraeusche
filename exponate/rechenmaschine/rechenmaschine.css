@@ -1,0 +1,15 @@
+.x-rechenmaschine .szene{position:relative}
+.x-rechenmaschine .szene.schmal{margin-inline:calc(-1*var(--rand));overflow-x:clip}
+.x-rechenmaschine svg{display:block;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
+.x-rechenmaschine svg text{font-family:inherit;pointer-events:none;font-variant-numeric:tabular-nums}
+.x-rechenmaschine .griff{cursor:grab;touch-action:none}
+.x-rechenmaschine .griff:active{cursor:grabbing}
+.x-rechenmaschine .spalte{cursor:ns-resize;touch-action:none}
+.x-rechenmaschine .schlitten{cursor:ew-resize;touch-action:pan-y}
+.x-rechenmaschine .loesch,.x-rechenmaschine .richtung,.x-rechenmaschine .wippe,.x-rechenmaschine .blatt{cursor:pointer;touch-action:manipulation}
+.x-rechenmaschine .loesch{touch-action:none}
+.x-rechenmaschine [tabindex]:focus{outline:none}
+.x-rechenmaschine .fokus{opacity:0;pointer-events:none}
+.x-rechenmaschine :focus-visible>.fokus{opacity:1}
+.x-rechenmaschine .walzen,.x-rechenmaschine .zeiger,.x-rechenmaschine .arm{pointer-events:none}
+.x-rechenmaschine .ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

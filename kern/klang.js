@@ -47,6 +47,8 @@
 
     get ctx() { return this._quelle().ctx; }
     get jetzt() { return this.ctx.currentTime; }
+    /* Was man in diesem Moment wirklich hört: für Bilder, die zum Ton passen sollen (Bluetooth kann 200 ms verzögern). */
+    get hoerzeit() { const c = this.ctx; return c.currentTime - (c.outputLatency || c.baseLatency || 0); }
 
     /* Ausgang des Exponats. Immer frisch über k.aus holen: nach ruhe() ist es ein neuer Knoten. */
     get aus() {

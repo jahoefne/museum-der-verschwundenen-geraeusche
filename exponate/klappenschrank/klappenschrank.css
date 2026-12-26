@@ -1,0 +1,27 @@
+/* Klappenschrank */
+.x-klappenschrank svg{display:block;width:100%;height:auto;overflow:visible}
+.x-klappenschrank .sprech{position:relative;height:96px;margin-bottom:12px}
+.x-klappenschrank .hinweis{position:absolute;inset:auto 0 0;margin:0;font-size:17px;line-height:1.35;font-weight:600;text-align:center;text-wrap:balance}
+.x-klappenschrank .blase{position:absolute;bottom:0;left:0;width:max-content;max-width:min(100%,460px);padding:9px 16px 11px;border-radius:10px;background:#fbf2da;color:#241a14}
+.x-klappenschrank .blase[hidden],.x-klappenschrank .hinweis[hidden]{display:none}
+.x-klappenschrank .blase b{display:block;font-size:14px;line-height:1.3;font-weight:700;color:#7a2f1c}
+.x-klappenschrank .blase p{margin:0;font-size:17px;line-height:1.3;font-weight:550;text-wrap:pretty}
+.x-klappenschrank .blase i{position:absolute;top:calc(100% - 1px);left:0;width:18px;height:13px;margin-left:-9px;background:#fbf2da;clip-path:polygon(0 0,100% 0,34% 100%)}
+.x-klappenschrank .blase span{transition:opacity .12s}
+.x-klappenschrank .blase .noch{opacity:.32}
+.x-klappenschrank .vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.x-klappenschrank text{font-family:inherit;pointer-events:none}
+.x-klappenschrank .schmal text{font-stretch:78%}
+.x-klappenschrank .zelle,.x-klappenschrank .hebel,.x-klappenschrank .schnarre{cursor:pointer}
+.x-klappenschrank .stecker,.x-klappenschrank .kurbel{cursor:grab;touch-action:none}
+.x-klappenschrank .stecker:active,.x-klappenschrank .kurbel:active{cursor:grabbing}
+.x-klappenschrank .kabel,.x-klappenschrank .zug{pointer-events:none}
+.x-klappenschrank g:focus{outline:none}
+.x-klappenschrank g:focus-visible{outline:3px solid #fff;outline-offset:1px;border-radius:4px}
+@container buehne (max-width:480px){
+  .x-klappenschrank .sprech{height:84px;margin-bottom:10px}
+  .x-klappenschrank .hinweis{font-size:16px;line-height:1.3}
+  .x-klappenschrank .blase{padding:7px 12px 9px}
+  .x-klappenschrank .blase p{font-size:16px;line-height:1.25}
+}
+@media(prefers-reduced-motion:reduce){.x-klappenschrank .blase span{transition:none}}

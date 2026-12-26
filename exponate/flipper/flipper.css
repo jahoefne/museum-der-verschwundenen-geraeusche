@@ -1,0 +1,46 @@
+.x-flipper{-webkit-tap-highlight-color:transparent}
+.x-flipper svg{display:block;width:100%;height:auto;max-height:600px;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.x-flipper svg svg{width:auto;overflow:hidden}
+.x-flipper svg.schmal{max-height:480px}
+.x-flipper text{font-family:inherit;font-weight:700;font-stretch:82%;text-anchor:middle;pointer-events:none}
+.x-flipper .titel{font-weight:900;font-stretch:125%;letter-spacing:.01em}
+.x-flipper .karte{text-anchor:start;font-weight:650;font-stretch:75%}
+.x-flipper .wort{font-weight:600;font-stretch:80%}
+.x-flipper .walze text,.x-flipper .null text{font-weight:750;font-stretch:78%}
+.x-flipper .ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.x-flipper .lampe{color:#a8743f}
+.x-flipper .lampe text{fill:#5b3818}
+.x-flipper .lampe .glanz{opacity:0}
+.x-flipper .lampe.an{color:#ffe25a}
+.x-flipper .lampe.an text{fill:#1d1138}
+.x-flipper .lampe.an .glanz{opacity:.55}
+.x-flipper .lampe[data-l^=r]{color:#7c2013}
+.x-flipper .lampe[data-l^=r].an{color:#ffe25a}
+.x-flipper .schild{color:#0f0822}
+.x-flipper .schild text{fill:#7664a8}
+.x-flipper .schild.an{color:#ffdc82}
+.x-flipper .schild.an text{fill:#1d1138}
+.x-flipper .licht{opacity:0;pointer-events:none}
+.x-flipper .nacht{opacity:0;pointer-events:none;transition:opacity .12s}
+.x-flipper .dunkel .nacht{opacity:.5}
+
+.x-flipper .zone{fill:transparent;cursor:pointer;touch-action:manipulation}
+.x-flipper .taste{cursor:pointer;touch-action:none}
+.x-flipper .taste *{touch-action:none}
+.x-flipper .taste .kappe,.x-flipper .start .kappe{transition:transform .05s}
+.x-flipper .taste.an .kappe{transform:translateY(4px)}
+.x-flipper .start.an .kappe,.x-flipper .start:active .kappe{transform:translateY(1.6px)}
+.x-flipper .kopf,.x-flipper .start,.x-flipper .schloss,.x-flipper .leiste{cursor:pointer;touch-action:manipulation}
+.x-flipper .abzug{cursor:grab;touch-action:none}
+.x-flipper .abzug *{touch-action:none}
+.x-flipper .abzug:active{cursor:grabbing}
+.x-flipper .startwort{font-weight:800;font-stretch:112%}
+
+.x-flipper .teil{cursor:pointer;touch-action:manipulation}
+.x-flipper .teil[data-t=relais],.x-flipper .teil[data-t=relais] *{touch-action:pan-y}
+
+.x-flipper [tabindex]{outline:none}
+.x-flipper .fokus{fill:none;stroke:#fff;stroke-width:3;opacity:0;pointer-events:none}
+.x-flipper [tabindex]:focus-visible>.fokus{opacity:1}
+@media(prefers-reduced-motion:reduce){.x-flipper .kappe,.x-flipper .nacht{transition:none}}

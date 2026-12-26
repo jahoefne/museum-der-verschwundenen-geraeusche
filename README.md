@@ -1,6 +1,13 @@
 # Museum der verschwundenen Geräusche
 
-Zehn Geräte, die man kaum noch hört, zum Selbstbedienen: Schreibmaschine, Röhrenradio, Wählscheibentelefon, Fallblattanzeiger, Diaprojektor, Röhrenfernseher, Kassettenrekorder, Nadeldrucker, Diskettenlaufwerk und 56k-Modem.
+Dreißig Geräte, die man kaum noch hört, zum Selbstbedienen, in sechs Sälen:
+
+- **Wohnzimmer:** Grammophon, Röhrenradio, Röhrenfernseher, Diaprojektor, Kassettenrekorder
+- **Küche und Hinterhof:** Kohleofen, Handkaffeemühle, Tretnähmaschine, Glockenwecker, Teppichklopfer
+- **Büro:** Schreibmaschine, Rechenmaschine, Nadeldrucker, Rohrpost, Diskettenlaufwerk
+- **Am Draht:** Morsetaste, Klappenschrank, Wählscheibentelefon, 56k-Modem, Tastenhandy
+- **Unterwegs:** Dampflokomotive, Fallblattanzeiger, Nebelhorn, Zweitakt-Moped, Zapfsäule
+- **Fabrik, Laden und Rummel:** Mechanischer Webstuhl, Zeilensetzmaschine, Registrierkasse, Drehorgel, Flipperautomat
 
 **[Museum besuchen](https://jahoefne.github.io/museum-der-verschwundenen-geraeusche/)**
 

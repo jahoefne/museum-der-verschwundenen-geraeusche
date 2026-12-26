@@ -1,0 +1,47 @@
+.x-zapfsaeule{-webkit-tap-highlight-color:transparent}
+.x-zapfsaeule .szene>svg{display:block;width:100%;height:auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.x-zapfsaeule .szene text{font-family:inherit;font-weight:650;pointer-events:none}
+.x-zapfsaeule .rolle{fill:#1d1816;pointer-events:none}
+.x-zapfsaeule .rolle text{font-weight:600;font-stretch:88%;text-anchor:middle}
+.x-zapfsaeule .weiss{fill:#f7f1e2}
+.x-zapfsaeule .kopfschrift{font-weight:800;font-stretch:118%;letter-spacing:.03em}
+.x-zapfsaeule .szene .dick{font-weight:750}
+.x-zapfsaeule .szene .fein{font-weight:550}
+.x-zapfsaeule .szene .eng{font-stretch:84%}
+.x-zapfsaeule .l0{fill:var(--l0)}
+.x-zapfsaeule .l1{fill:var(--l1)}
+.x-zapfsaeule .l2{fill:var(--l2)}
+.x-zapfsaeule .doppelt,.x-zapfsaeule .rand{display:none}
+.x-zapfsaeule .halb .doppelt,.x-zapfsaeule .steckt .rand{display:inline}
+.x-zapfsaeule .blasen,.x-zapfsaeule .schlauch,.x-zapfsaeule .nass,.x-zapfsaeule .rand,.x-zapfsaeule .bild{pointer-events:none}
+
+.x-zapfsaeule .pistole,.x-zapfsaeule .pistole *{cursor:grab;touch-action:none}
+.x-zapfsaeule .pistole:active,.x-zapfsaeule .pistole:active *{cursor:grabbing}
+.x-zapfsaeule .steckt .griff{cursor:ns-resize}
+.x-zapfsaeule .kurbel,.x-zapfsaeule .kurbel *{cursor:grab;touch-action:none}
+.x-zapfsaeule .halter{cursor:pointer;touch-action:manipulation}
+.x-zapfsaeule .haengt .halter{pointer-events:none}
+
+.x-zapfsaeule .ruf{position:absolute;z-index:1;left:69%;right:0;bottom:66.5%;padding:12px 13px 13px;border-radius:10px;background:#fffaf0;color:#1b1712}
+.x-zapfsaeule .ruf::after{content:"";position:absolute;right:52px;top:100%;border:13px solid transparent;border-top:17px solid #fffaf0;border-bottom:0;border-right:0}
+.x-zapfsaeule .ruf p{margin:0;text-wrap:balance}
+.x-zapfsaeule .satz{font-size:17px;line-height:1.2;font-weight:700}
+.x-zapfsaeule .tipp{margin-top:5px!important;font-size:14px;line-height:1.32;font-weight:500}
+
+.x-zapfsaeule .jahr{position:absolute;left:1%;width:15.2%;top:48%;height:8.6%;display:flex;justify-content:space-between;align-items:stretch}
+.x-zapfsaeule .jahr button{flex:0 0 47%;min-height:0;padding:0;display:grid;place-items:center;border-radius:5px;background:#f7d774;color:#2a2624;touch-action:manipulation}
+.x-zapfsaeule .jahr button svg{width:22px;height:22px}
+.x-zapfsaeule .jahr button:disabled{opacity:.35;cursor:default}
+.x-zapfsaeule .stand{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+
+@container buehne (max-width:480px){
+  .x-zapfsaeule .ruf{position:relative;left:auto;bottom:auto;min-height:72px;margin-bottom:8px;padding:8px 12px}
+  .x-zapfsaeule .ruf::after{right:88px;border-width:9px;border-top-width:11px;border-bottom:0;border-right:0}
+  .x-zapfsaeule .satz{font-size:16px}
+  .x-zapfsaeule .tipp{margin-top:1px!important;font-size:14px;line-height:1.25}
+  .x-zapfsaeule .jahr{left:auto;right:0;top:82px;width:52px;height:auto;flex-direction:column-reverse;border-radius:6px;background:#2a2624}
+  .x-zapfsaeule .jahr button{flex:none;height:44px;border-radius:6px}
+  .x-zapfsaeule .jahr button svg{transform:rotate(-90deg)}
+  .x-zapfsaeule .stand{position:static;width:auto;height:auto;clip-path:none;padding:4px 0;text-align:center;color:#f7f1e2;font-size:12px;line-height:1.25}
+  .x-zapfsaeule .stand b{display:block;color:#f7d774;font-size:16px;font-weight:750}
+}

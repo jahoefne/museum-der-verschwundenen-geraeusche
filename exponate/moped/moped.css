@@ -1,0 +1,43 @@
+.x-moped{-webkit-tap-highlight-color:transparent}
+.x-moped .zeile{min-height:24px;margin:0 0 8px;font-size:17px;line-height:1.4;font-weight:600;text-align:center;text-wrap:balance}
+.x-moped .bild{position:relative}
+.x-moped .bild>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.x-moped .geraet{position:relative;overflow:visible}
+.x-moped .land{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent)}
+.x-moped svg text{font-family:inherit;font-weight:700;text-anchor:middle}
+.x-moped .schatten,.x-moped .fahrzeug,.x-moped .qualm,.x-moped .wink,.x-moped .zuege{pointer-events:none}
+
+.x-moped .teil{outline:none;cursor:pointer;touch-action:manipulation}
+.x-moped .kick,.x-moped .kick *,.x-moped .gas,.x-moped .gas *,.x-moped .gang,.x-moped .gang *,.x-moped .kupplung,.x-moped .kupplung *,.x-moped .bremse,.x-moped .bremse *{touch-action:none}
+.x-moped .topf,.x-moped .topf *{touch-action:pan-y}
+.x-moped .gas,.x-moped .gang,.x-moped .kick{cursor:ns-resize}
+.x-moped .fokus{fill:none;stroke:#1b1712;stroke-width:4;opacity:0;pointer-events:none}
+.x-moped .teil:focus-visible .fokus{opacity:1}
+
+.x-moped .hahn .arm{transform:translate(374px,320px) rotate(0deg);transition:transform .16s cubic-bezier(.4,0,.3,1)}
+.x-moped .hahn.an .arm{transform:translate(374px,320px) rotate(88deg)}
+.x-moped .choke .arm{transform:translate(334px,356px) rotate(188deg);transition:transform .1s cubic-bezier(.5,0,.8,1)}
+.x-moped .choke.an .arm{transform:translate(334px,356px) rotate(262deg)}
+.x-moped .aus.unten .druck{transform:translateY(2px)}
+
+.x-moped .zahlen text{font-size:23px;font-weight:800;fill:#1b1712;dominant-baseline:central}
+.x-moped .klein{font-size:13.5px;fill:#f4ead2}
+.x-moped .gross{display:none;font-size:21px;fill:#f4ead2}
+.x-moped .namen{font-size:13.5px;fill:currentColor;pointer-events:none}
+.x-moped .namen text{font-weight:650}
+.x-moped .ort{font-size:32px;font-weight:750;fill:#22201f}
+.x-moped .blase text{font-size:18px;fill:#1b1712}
+
+.x-moped .faellt{animation:moped-fall .32s cubic-bezier(.5,0,.9,.7)}
+@keyframes moped-fall{from{translate:-70px -36px}to{translate:0 0}}
+.x-moped .wink{animation:moped-wink 1.5s ease-in-out infinite}
+@keyframes moped-wink{0%,100%{opacity:.35}50%{opacity:1}}
+
+@container buehne (max-width:480px){
+  .x-moped .zeile{min-height:42px;margin-bottom:4px;font-size:15px;line-height:1.35}
+  .x-moped .namen{font-size:19px}
+  .x-moped .klein{display:none}
+  .x-moped .gross{display:inline}
+  .x-moped .blase text{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.x-moped .wink{animation:none}.x-moped .faellt{animation:none}.x-moped .arm{transition:none}}

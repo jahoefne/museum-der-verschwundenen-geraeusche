@@ -1,0 +1,43 @@
+.x-setzmaschine .maschine{position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.x-setzmaschine .maschine:focus{outline:none}
+.x-setzmaschine .maschine:focus-visible{outline:3px solid currentColor;outline-offset:6px;border-radius:6px}
+.x-setzmaschine .geraet{display:block;width:100%;height:auto;overflow:visible}
+.x-setzmaschine .tasten text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:650;text-anchor:middle}
+.x-setzmaschine .teile text{font:700 13.2px Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:78%;text-anchor:middle;fill:#2a1a03}
+.x-setzmaschine .winzig text{display:none}
+.x-setzmaschine .voll text{fill:#f3f6f8;stroke:#69737c;stroke-width:.7px;paint-order:stroke}
+.x-setzmaschine .papier text{font:600 15.6px Archivo,"Helvetica Neue",Arial,sans-serif;fill:#1b1712}
+.x-setzmaschine .blei text{font:700 12.8px "Times New Roman",Tinos,"Liberation Serif",Times,serif;fill:#2c3238}
+.x-setzmaschine .kappe{transition:transform .05s}
+.x-setzmaschine .tief .kappe{transform:translateY(2.4px)}
+.x-setzmaschine .tastfeld,.x-setzmaschine .sammler,.x-setzmaschine .ziele [role=button]{cursor:pointer}
+.x-setzmaschine .hebelgriff{cursor:grab;touch-action:none}
+.x-setzmaschine .hebelgriff:active{cursor:grabbing}
+.x-setzmaschine .pult,.x-setzmaschine .hinweis,.x-setzmaschine .zum-abzug,.x-setzmaschine .einschmelzen{display:none}
+.x-setzmaschine .ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.x-setzmaschine .abzug{position:absolute;left:1%;bottom:20px;width:47%;padding:0;border:0;background:none;cursor:pointer;transform:translateY(40%) rotate(2deg) scale(.6);transform-origin:40% 100%;opacity:0;transition:transform .42s cubic-bezier(.2,.9,.3,1.1),opacity .12s;touch-action:manipulation}
+.x-setzmaschine .abzug[hidden]{display:none}
+.x-setzmaschine .abzug.oben{transform:rotate(-1.6deg);opacity:1}
+.x-setzmaschine .abzug svg{display:block;width:100%;height:auto;overflow:visible}
+.x-setzmaschine .abzug .druck text{font:400 19px "Times New Roman",Tinos,"Liberation Serif",Times,serif;fill:#26221d}
+.x-setzmaschine .abzug .titelei{font:600 15px Archivo,"Helvetica Neue",Arial,sans-serif;fill:#26221d}
+
+/* Telefon: oben folgt die Kamera den Matrizen, darunter Tasten in Fingergröße. */
+@container buehne (max-width:480px){
+  .x-setzmaschine .maschine{margin-inline:calc(-1*var(--rand))}
+  .x-setzmaschine .ausschnitt{position:relative;height:186px;overflow:hidden;overflow:clip}
+  .x-setzmaschine .maschine .geraet{height:186px;overflow:hidden}
+  .x-setzmaschine .papier,.x-setzmaschine .fern .geraet text,.x-setzmaschine .fern .ziele,.x-setzmaschine .hebelgriff,.x-setzmaschine .schalter{display:none}
+  .x-setzmaschine .pult{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;height:264px;background:#15191b}
+  .x-setzmaschine .pult button{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+  .x-setzmaschine .pult svg{display:block;max-width:none}
+  .x-setzmaschine .pult .gabel{touch-action:none}
+  .x-setzmaschine .schieber{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;height:264px}
+  .x-setzmaschine .lauf2{touch-action:none}
+  .x-setzmaschine .hinweis{display:block;height:30px;margin:0;padding:0 8px;background:#fbf6e6;color:#1b1712;font-weight:600;font-size:14px;font-stretch:80%;line-height:30px;white-space:nowrap;overflow:hidden}
+  .x-setzmaschine .zum-abzug:not([hidden]){display:block;position:absolute;right:8px;top:8px}
+  .x-setzmaschine .abzug{left:0;width:100%;bottom:84px;transform-origin:50% 100%}
+  .x-setzmaschine .einschmelzen:not([hidden]){display:block;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.x-setzmaschine .abzug,.x-setzmaschine .kappe{transition:none}}

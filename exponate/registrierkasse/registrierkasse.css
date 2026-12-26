@@ -1,0 +1,27 @@
+.x-registrierkasse{-webkit-tap-highlight-color:transparent}
+.x-registrierkasse .kundschaft{display:flex;align-items:center;justify-content:center;gap:12px 18px;min-height:52px;margin-bottom:8px}
+.x-registrierkasse .ansage{max-width:52ch;font-size:17px;line-height:1.35;font-weight:600;text-wrap:balance;text-align:center}
+.x-registrierkasse .zurueck{flex:none}
+.x-registrierkasse .zurueck[hidden]{display:none}
+.x-registrierkasse .korb{display:none}
+.x-registrierkasse .geraet{display:block;width:100%;height:auto;overflow:visible}
+.x-registrierkasse text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;pointer-events:none}
+.x-registrierkasse .eng{font-stretch:75%}
+.x-registrierkasse [role=button]{cursor:pointer}
+.x-registrierkasse .taste,.x-registrierkasse .klappe{touch-action:manipulation}
+.x-registrierkasse .kurbel,.x-registrierkasse .fach,.x-registrierkasse .muenze,.x-registrierkasse .blende{touch-action:none;cursor:grab}
+.x-registrierkasse .kurbel:active,.x-registrierkasse .muenze:active,.x-registrierkasse .blende:active{cursor:grabbing}
+.x-registrierkasse .wert{display:none}
+.x-registrierkasse .zeigt .wert{display:inline}
+.x-registrierkasse .zeigt .bild{display:none}
+
+/* Telefon: Die Theke reicht von Rand zu Rand, die Ware steht oben neben dem Text. */
+@container buehne (max-width:480px){
+  .x-registrierkasse .kundschaft{justify-content:flex-start;gap:12px;height:74px;min-height:0;margin-bottom:6px}
+  .x-registrierkasse .ansage{flex:1;font-size:15px;line-height:1.22;text-wrap:wrap;text-align:left}
+  .x-registrierkasse .korb{display:block;flex:none;width:92px;height:62px;overflow:visible}
+  .x-registrierkasse .korb:empty{display:none}
+  .x-registrierkasse .zurueck{padding:9px 12px;font-size:15px}
+  .x-registrierkasse.zahlt .korb{display:none}
+  .x-registrierkasse .platz{margin-inline:calc(-1*var(--rand))}
+}

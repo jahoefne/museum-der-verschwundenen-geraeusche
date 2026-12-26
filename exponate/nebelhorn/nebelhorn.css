@@ -1,0 +1,13 @@
+.x-nebelhorn .meldung{display:flex;align-items:end;height:50px;max-width:32em;padding-bottom:6px;font-size:17px;line-height:1.25;font-weight:600;text-wrap:balance}
+.x-nebelhorn .station{display:block;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
+.x-nebelhorn .station text{font-weight:650;fill:#1b1712}
+.x-nebelhorn .teil{cursor:pointer;touch-action:manipulation}
+.x-nebelhorn .hebel,.x-nebelhorn .rad{cursor:grab;touch-action:none}
+.x-nebelhorn .boot,.x-nebelhorn .sonne{cursor:ns-resize;touch-action:none}
+.x-nebelhorn .fasst{cursor:grabbing}
+.x-nebelhorn .teil:focus{outline:none}
+.x-nebelhorn .teil:focus-visible{outline:3px solid #1b1712;outline-offset:2px;border-radius:4px}
+.x-nebelhorn .fang{fill:transparent}
+@container buehne (max-width:480px){
+  .x-nebelhorn .meldung{font-size:15px;height:44px}
+}

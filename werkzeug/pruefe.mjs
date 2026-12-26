@@ -1,9 +1,9 @@
-/* Prüfstand: node werkzeug/pruefe.mjs <id> [--skript datei.mjs] [--nur fotos|probe|demo|skript] [--aus ordner]
+/* Prüfstand: node werkzeug/pruefe.mjs <id> [--skript datei.mjs] [--nur fotos|probe|demo|skript] [--aus ordner] [--ruhig]
    Öffnet das Exponat in einem eigenen kopflosen Chrome, fotografiert es in drei Breiten, rendert die Regalprobe,
    nimmt die Vorführung auf und schreibt Fotos und Spektrogramme als PNG. */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, cpus } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
@@ -11,9 +11,18 @@ const arg = process.argv.slice(2), id = arg[0], opt = n => { const i = arg.index
 if (!id) { console.error('Exponat-ID fehlt'); process.exit(1); }
 const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..'), nur = opt('nur'), aus = resolve(opt('aus') || join(tmpdir(), 'museum-pruefung', id));
 mkdirSync(aus, { recursive: true });
+const pause = ms => new Promise(r => setTimeout(r, ms));
+/* Höchstens ein Drittel der Kerne gleichzeitig: Sonst stockt der Ton, und die Messung stimmt nicht mehr. */
+const plaetze = Math.max(2, Math.floor(cpus().length / 3)), warteraum = join(tmpdir(), 'museum-plaetze'); mkdirSync(warteraum, { recursive: true });
+let platz = null; const lebt = p => { try { process.kill(p, 0); return true; } catch { return false; } };
+for (let v = 0; !platz; v++) {
+  for (let i = 0; i < plaetze && !platz; i++) { const p = join(warteraum, 'platz-' + i); try { writeFileSync(p, String(process.pid), { flag: 'wx' }); platz = p; } catch { try { if (!lebt(+readFileSync(p, 'utf8') || process.pid)) rmSync(p, { force: true }); } catch {} } }
+  if (!platz) { if (v === 0) console.log('Warte auf einen freien Prüfplatz'); await pause(400 + Math.random() * 300); }
+}
+process.on('exit', () => rmSync(platz, { force: true })); for (const z of ['SIGINT', 'SIGTERM']) process.on(z, () => process.exit(3));
 const profil = mkdtempSync(join(tmpdir(), 'museum-chrome-'));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profil, '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
-const pause = ms => new Promise(r => setTimeout(r, ms)), fehler = [];
+const fehler = [];
 let ws;
 const ende = async c => { try { ws?.close(); } catch {} chrome.kill(); await pause(400); try { rmSync(profil, { recursive: true, force: true, maxRetries: 5 }); } catch {} process.exit(c); };
 setTimeout(() => { console.error('Zeitüberschreitung'); ende(2); }, 150000).unref();
@@ -31,7 +40,8 @@ try {
   const ruf = (method, params = {}) => new Promise((ja, nein) => { offen.set(++nr, [ja, nein]); ws.send(JSON.stringify({ id: nr, method, params })); });
   const js = async a => { const r = await ruf('Runtime.evaluate', { expression: a, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   await ruf('Page.enable'); await ruf('Runtime.enable');
-  const laden = async (b, datei = 'werkbank.html?x=' + id) => { const [pfad, frage] = datei.split('?'); await ruf('Emulation.setDeviceMetricsOverride', { width: b, height: b < 500 ? 780 : 900, deviceScaleFactor: 1, mobile: b < 500 }); const p = new Promise(r => warten.set('Page.loadEventFired', r)); await ruf('Page.navigate', { url: pathToFileURL(join(wurzel, pfad)).href + (frage ? '?' + frage : '') }); await p; await js('document.fonts.ready.then(()=>1)'); await pause(350); };
+  if (arg.includes('--ruhig')) await ruf('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  const laden = async (b, datei = 'werkbank.html?x=' + id) => { const [pfad, frage] = datei.split('?'); await ruf('Emulation.setDeviceMetricsOverride', { width: b, height: b < 500 ? 780 : 900, deviceScaleFactor: 1, mobile: b < 500 }); await ruf('Emulation.setTouchEmulationEnabled', { enabled: b < 500, maxTouchPoints: 1 }); const p = new Promise(r => warten.set('Page.loadEventFired', r)); await ruf('Page.navigate', { url: pathToFileURL(join(wurzel, pfad)).href + (frage ? '?' + frage : '') }); await p; await js('document.fonts.ready.then(()=>1)'); await pause(350); };
   const bild = (n, d) => { const p = join(aus, n + '.png'); writeFileSync(p, Buffer.from(d, 'base64')); return p; };
   const foto = async (n, was = '.raum') => { const k = await js(`(()=>{const r=document.querySelector(${JSON.stringify(was)}).getBoundingClientRect();return{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}})()`); console.log('Foto', bild(n, (await ruf('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...k, scale: 1 } })).data)); };
   const ton = (n, r) => { const { bild: b, ...z } = r; console.log(n, JSON.stringify(z)); console.log('Spektrogramm', bild(n, b.split(',')[1])); };
@@ -48,7 +58,7 @@ try {
 
   if (!nur || nur === 'fotos') for (const b of [1280, 720, 360]) {
     await laden(b); await foto('ruhe-' + b); if (b === 1280) await foto('regal', '.regale li');
-    const p = await js(`(()=>{const k=[...document.querySelectorAll('.buehne button,.buehne input,.buehne select,.buehne [role=button],.buehne [tabindex="0"]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.width<40||r.height<40)});const b=document.querySelector('.buehne').getBoundingClientRect();return{seite_zu_breit:document.documentElement.scrollWidth>innerWidth,buehne:Math.round(b.width)+'x'+Math.round(b.height),kleine_ziele:k.length}})()`);
+    const p = await js(`(()=>{const k=[...document.querySelectorAll('.buehne button,.buehne input,.buehne select,.buehne [role=button],.buehne [tabindex="0"]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.width<40||r.height<40)});const b=document.querySelector('.buehne').getBoundingClientRect();return{seite_zu_breit:document.documentElement.scrollWidth>${b},buehne:Math.round(b.width)+'x'+Math.round(b.height),kleine_ziele:k.length}})()`);
     console.log('Breite', b, JSON.stringify(p));
   }
   if (!nur || nur === 'probe') { await laden(1280); ton('probe', await js('probeRendern()')); }

@@ -1,0 +1,36 @@
+.x-rohrpost .szene{position:relative;margin-inline:auto}
+.x-rohrpost .schmal{max-width:400px}
+.x-rohrpost svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.x-rohrpost svg text{font-family:inherit;pointer-events:none}
+.x-rohrpost .vorn{position:absolute;inset:0;z-index:2;pointer-events:none}
+.x-rohrpost .vorn .teil{pointer-events:auto}
+.x-rohrpost .teil:focus{outline:none}
+.x-rohrpost .fokus{opacity:0;pointer-events:none}
+.x-rohrpost .teil:focus-visible>.fokus{opacity:1}
+.x-rohrpost .buechse,.x-rohrpost .brot,.x-rohrpost .ecke{cursor:grab;touch-action:none}
+.x-rohrpost .buechse:active,.x-rohrpost .brot:active,.x-rohrpost .ecke:active{cursor:grabbing}
+.x-rohrpost .ring{cursor:ns-resize;touch-action:none}
+.x-rohrpost .klappe{cursor:pointer;touch-action:none}
+.x-rohrpost .schild,.x-rohrpost .leitung,.x-rohrpost .abriss,.x-rohrpost .schmiere{cursor:pointer;touch-action:manipulation}
+.x-rohrpost .notiz{position:absolute;z-index:1;margin:0;padding:0;border:0;border-radius:0;background:none;resize:none;overflow:hidden;color:#2b2f45;caret-color:#9e3b2f;font:550 calc(16px*var(--m,1))/calc(22px*var(--m,1)) Archivo,"Helvetica Neue",Arial,sans-serif;touch-action:none;-webkit-user-select:text;user-select:text}
+.x-rohrpost .notiz:focus-visible{outline:2px solid #20406f;outline-offset:3px}
+.x-rohrpost .notiz::placeholder{color:#7b745f;opacity:1}
+.x-rohrpost .blatt{position:absolute;z-index:3;transform-origin:50% 0;cursor:pointer}
+.x-rohrpost .blatt .schatten{position:absolute;inset:11px -9px -11px 9px;background:rgba(0,0,0,.22)}
+.x-rohrpost .blatt .papier{position:relative;padding:14px 18px 12px;background:#f8f2df;color:#26221d;border-bottom:4px solid #d8ccac}
+.x-rohrpost .blatt[hidden]{display:none}
+.x-rohrpost .blatt p{margin:0}
+.x-rohrpost .blatt .von{display:flex;justify-content:space-between;gap:12px;padding-bottom:7px;border-bottom:1.5px solid #26221d;font-weight:700;font-size:14px;line-height:1.3}
+.x-rohrpost .blatt .auf{margin-top:9px;font-size:14px;line-height:1.35;color:#5a5343}
+.x-rohrpost .blatt .antwort{margin-top:8px;font:700 17px/1.38 "Courier Prime","Courier New",Courier,"Cutive Mono",monospace;min-height:3.9em}
+.x-rohrpost .blatt .antwort.eigen{font:550 17px/1.38 Archivo,"Helvetica Neue",Arial,sans-serif;color:#2b2f45}
+.x-rohrpost .blatt .fuss{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:4px}
+.x-rohrpost .blatt .beilage{width:92px;flex:none}
+.x-rohrpost .blatt button{min-height:44px;margin-left:auto;padding:8px 16px;border:0;border-radius:6px;background:#20406f;color:#fff;font-weight:650;font-size:15px;cursor:pointer}
+.x-rohrpost .blatt.auf-rollen{animation:rohrpost-rollen .32s ease-out}
+@keyframes rohrpost-rollen{from{transform:scaleY(.06)}to{transform:none}}
+.x-rohrpost .ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.x-rohrpost .schmal .blatt .papier{padding:12px 14px 10px}
+.x-rohrpost .schmal .blatt .antwort{font-size:16px}
+.x-rohrpost .schmal .blatt .antwort.eigen{font-size:16px}
+@media(prefers-reduced-motion:reduce){.x-rohrpost .blatt.auf-rollen{animation:none}}

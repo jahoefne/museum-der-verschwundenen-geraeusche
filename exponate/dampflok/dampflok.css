@@ -1,0 +1,16 @@
+.x-dampflok .bild{display:block;width:100%;height:auto;overflow:visible}
+.x-dampflok text{font-family:inherit;text-anchor:middle}
+.x-dampflok .worte text{fill:#e9f0ea;font-size:13px;font-weight:650;letter-spacing:.04em}
+.x-dampflok .schild{fill:#1b1712;font-size:15.8px;font-weight:650;font-stretch:88%;pointer-events:none}
+.x-dampflok .schmal .schild{font-size:15px;font-stretch:92%}
+.x-dampflok .fein text{fill:#1b1712;font-size:12.6px;font-weight:650;font-stretch:88%}
+.x-dampflok .schmal .fein{display:none}
+.x-dampflok .regler,.x-dampflok .bremse,.x-dampflok .zuggriff{cursor:grab;touch-action:none}
+.x-dampflok .hand{cursor:grabbing}
+.x-dampflok .sanddom{cursor:pointer;touch-action:manipulation}
+.x-dampflok .sanddom.klopf{animation:dampflok-klopf .25s}
+.x-dampflok .bild :focus-visible{outline:3px solid #ffc400;outline-offset:1px}
+.x-dampflok .wolken{pointer-events:none}
+.x-dampflok .leise{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@keyframes dampflok-klopf{30%{transform:translateY(2px)}60%{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.x-dampflok .sanddom.klopf{animation:none}}

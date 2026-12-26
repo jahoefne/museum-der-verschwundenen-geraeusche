@@ -1,0 +1,23 @@
+.x-wecker{-webkit-tap-highlight-color:transparent}
+.x-wecker .szene{position:relative}
+.x-wecker svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.x-wecker svg text{font-family:inherit;pointer-events:none}
+.x-wecker .zeile{min-height:24px;margin:0 0 8px;font-size:17px;line-height:1.4;font-weight:600;text-align:center;text-wrap:balance}
+.x-wecker .blatt,.x-wecker .griff,.x-wecker .schluessel,.x-wecker .rad{cursor:grab;touch-action:none}
+.x-wecker .zieht,.x-wecker .zieht *{cursor:grabbing}
+.x-wecker .teller,.x-wecker .kissen{cursor:grab;touch-action:pan-y}
+.x-wecker .stopp,.x-wecker .schale,.x-wecker .lade,.x-wecker .loeffel2{cursor:pointer;touch-action:manipulation}
+.x-wecker .still,.x-wecker .still *{pointer-events:none}
+.x-wecker [tabindex]{outline:none}
+.x-wecker .fokus{fill:none;stroke:#fff;stroke-width:3.5;opacity:0;pointer-events:none}
+.x-wecker [tabindex]:focus-visible>.fokus{opacity:1}
+.x-wecker .blatt .fokus{stroke:#1b1712}
+.x-wecker .lade .fokus,.x-wecker .kissen .fokus,.x-wecker .teller .fokus,.x-wecker .loeffel2 .fokus{stroke:#1b1712}
+.x-wecker .knopf{position:absolute;right:0;padding-inline:14px;font-size:15px}
+.x-wecker .drehen{top:52%}
+.x-wecker .jetzt{top:63.5%}
+.x-wecker .schmal{margin-inline:calc(-1*var(--rand));overflow-x:clip}
+.x-wecker .schmal .knopf{top:-6px;right:6px;padding-inline:10px;font-size:14px}
+.x-wecker .schmal .drehen{right:auto;left:6px}
+.x-wecker .knopf[hidden]{display:none}
+@container buehne (max-width:480px){.x-wecker .zeile{min-height:42px;margin-bottom:6px;font-size:15px;line-height:1.35}}
