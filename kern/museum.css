@@ -1,4 +1,6 @@
 /* Eine feste Palette in beiden Themen: Die Wände des Museums sind gestrichen. */
+/* Archivo liegt im Haus, damit beim Besuch keine Daten an Dritte gehen. SIL Open Font License 1.1, github.com/Omnibus-Type/Archivo */
+@font-face{font-family:Archivo;src:url(schrift/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 :root{color-scheme:light;--tinte:#1b1712;--gelb:#ffc400;--gelb-tief:#e5a800;--rand:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:56px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
